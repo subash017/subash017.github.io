@@ -3,23 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subash Jayakumar — Data Scientist</title>
-<meta name="description" content="Subash Jayakumar — Data Scientist at Optum. GenAI, RAG and data products for healthcare that ship to production.">
+<title>Subash Jayakumar | Data Scientist</title>
+<meta name="description" content="Subash Jayakumar, Data Scientist at Optum. GenAI, RAG and data products for healthcare that ship to production.">
 <meta name="theme-color" content="#f4f2ec">
-<meta property="og:title" content="Subash Jayakumar — Data Scientist">
+<meta property="og:title" content="Subash Jayakumar | Data Scientist">
 <meta property="og:description" content="GenAI, RAG and data products for healthcare that ship to production.">
 <meta property="og:url" content="https://subashjayakumar.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f4f2ec; --paper2:#ebe8df; --card:#fbfaf6; --ink:#151514; --ink2:#55534d; --ink3:#8a877e;
   --line:#d9d5c9; --accent:#e4572e; --accent-soft:#f6d9cd; --teal:#1f6f5c; --teal-soft:#d3e6df;
-  --serif:'Instrument Serif',Georgia,serif; --sans:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --serif:'Fraunces',Georgia,serif;--opsz:60; --sans:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+*{font-optical-sizing:auto}
+[style*=serif],h1,h2,h3,.kpi b,.callout b,.ticker span,.mail,.about p em,.logo i{font-variation-settings:'opsz' 60}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
   background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
@@ -40,10 +42,10 @@ nav ul a:hover{color:var(--accent)}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,179,107,0)}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:84px 0 56px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:84px 28px 56px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;gap:10px;align-items:center;margin-bottom:26px}
 .eyebrow b{background:var(--ink);color:var(--paper);padding:4px 9px;border-radius:4px;font-weight:500}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.6vw,88px);line-height:.95;letter-spacing:-.02em}
+h1{font-family:var(--serif);font-weight:400;font-variation-settings:'opsz' 60;font-size:clamp(38px,5vw,68px);line-height:1.06;letter-spacing:-.02em}
 h1 .l2{display:block;font-style:italic;color:var(--accent)}
 .split span{display:block;opacity:0;transform:translateY(40%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -73,7 +75,7 @@ h1 .l2{display:block;font-style:italic;color:var(--accent)}
 /* ticker */
 .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--ink);color:var(--paper);position:relative;z-index:1}
 .ticker-track{display:flex;width:max-content;animation:scroll 38s linear infinite}
-.ticker span{font-family:var(--serif);font-size:30px;padding:14px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.ticker span{font-family:var(--serif);font-size:26px;padding:14px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
 .ticker span::after{content:"✦";font-size:14px;color:var(--accent)}
 .ticker span:nth-child(even){font-style:italic}
 @keyframes scroll{to{transform:translateX(-50%)}}
@@ -82,7 +84,7 @@ h1 .l2{display:block;font-style:italic;color:var(--accent)}
 section{padding:110px 0;position:relative;z-index:1}
 .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:54px;flex-wrap:wrap}
 .num{font-family:var(--mono);font-size:13px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,68px);line-height:1;letter-spacing:-.015em}
+h2{font-family:var(--serif);font-weight:400;font-variation-settings:'opsz' 60;font-size:clamp(32px,4.2vw,54px);line-height:1.08;letter-spacing:-.015em}
 h2 em{color:var(--accent)}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -95,7 +97,7 @@ h2 em{color:var(--accent)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .3s,border-color .3s}
 .kpi:hover{transform:translateY(-4px);border-color:var(--ink)}
-.kpi b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;display:block}
+.kpi b{font-family:var(--serif);font-weight:400;font-size:44px;letter-spacing:-.015em;line-height:1;display:block}
 .kpi span{font-size:13px;color:var(--ink2);display:block;margin-top:8px}
 
 /* experience */
@@ -110,7 +112,7 @@ h2 em{color:var(--accent)}
 .xp li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:1.5px solid var(--accent);border-radius:2px;transform:rotate(45deg)}
 .xp li strong{color:var(--ink);font-weight:600}
 .callout{text-align:right}
-.callout b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:.9;color:var(--accent);display:block}
+.callout b{font-family:var(--serif);font-weight:400;font-size:54px;letter-spacing:-.015em;line-height:.9;color:var(--accent);display:block}
 .callout span{font-size:12px;color:var(--ink2);font-family:var(--mono)}
 
 /* work */
@@ -185,7 +187,7 @@ h2 em{color:var(--accent)}
 .step{padding:34px 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .5s}
 .step.active{opacity:1}
 .step .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
-.step h3{font-family:var(--serif);font-weight:400;font-size:36px;margin:6px 0 10px;line-height:1.05}
+.step h3{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.02em;margin:6px 0 10px;line-height:1.05}
 .step p{color:var(--ink2);font-size:16px;max-width:520px}
 .step code{font-family:var(--mono);font-size:12.5px;background:var(--paper2);padding:2px 6px;border-radius:4px;color:var(--ink)}
 
@@ -209,7 +211,7 @@ h2 em{color:var(--accent)}
 
 /* contact */
 .contact{text-align:center;padding:140px 0 120px}
-.contact h2{font-size:clamp(56px,10vw,150px);line-height:.9}
+.contact h2{font-size:clamp(46px,8vw,112px);line-height:1}
 .contact p{color:var(--ink2);font-size:18px;margin:26px auto 36px;max-width:480px}
 .mail{font-family:var(--serif);font-size:clamp(26px,4vw,44px);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px;transition:color .2s}
 .mail:hover{color:var(--accent)}
@@ -220,7 +222,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:900px){
   nav ul{display:none}
   .hero,.about,.map-wrap,.process{grid-template-columns:1fr}
-  .hero{padding:56px 0 44px;gap:36px}
+  .hero{padding:56px 28px 44px;gap:36px}
   .xp{grid-template-columns:1fr;gap:10px}
   .callout{text-align:left;order:-1}
   .callout b{font-size:52px}
@@ -235,6 +237,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (max-width:520px){
   .wrap{padding:0 20px}
+  .hero{padding:44px 20px 40px}
   .skillgrid{grid-template-columns:1fr}
   .kpi b{font-size:42px}
   .ticker span{font-size:24px}
@@ -259,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <div class="clock" id="clock">BLR —:— IST</div>
+    <div class="clock" id="clock">BLR --:-- IST</div>
   </div>
 </nav>
 
@@ -268,7 +271,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <div class="eyebrow"><b>Data Scientist</b> Optum · Healthcare AI</div>
       <h1 class="split"><span>Models that leave the notebook</span><span class="l2" style="animation-delay:.25s">and earn their keep.</span></h1>
-      <p class="lede">I'm Subash — I build <strong>GenAI, RAG and ML systems</strong> on messy healthcare data: provider records, claims, invoices and call transcripts. The goal is always the same: <strong>a number on the P&amp;L</strong>, not a slide.</p>
+      <p class="lede">I'm Subash. I build <strong>GenAI, RAG and ML systems</strong> on messy healthcare data: provider records, claims, invoices and call transcripts. The goal is always the same: <strong>a number on the P&amp;L</strong>, not a slide.</p>
       <div class="cta">
         <a class="btn dark" href="#work">See the work ↓</a>
         <a class="btn ghost" href="mailto:jsubash016@gmail.com">Say hello</a>
@@ -276,13 +279,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
 
     <div class="panel reveal in">
-      <div class="panel-top"><div class="dots"><i></i><i></i><i></i></div><span>train.log — live</span><span id="epoch">epoch 0</span></div>
+      <div class="panel-top"><div class="dots"><i></i><i></i><i></i></div><span>train.log · live</span><span id="epoch">epoch 0</span></div>
       <div class="legend"><span>train_loss</span><span class="v">val_loss</span></div>
       <canvas id="lossCanvas"></canvas>
       <div class="metrics">
-        <div><small>val_loss</small><b id="mLoss">—</b></div>
-        <div><small>f1_score</small><b id="mF1">—</b></div>
-        <div><small>p95 latency</small><b id="mLat">—</b></div>
+        <div><small>val_loss</small><b id="mLoss">-</b></div>
+        <div><small>f1_score</small><b id="mF1">-</b></div>
+        <div><small>p95 latency</small><b id="mLat">-</b></div>
       </div>
     </div>
   </div>
@@ -297,14 +300,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="sec-head reveal"><span class="num">01</span><h2>Statistics, <em>shipped.</em></h2></div>
       <div class="about">
         <div class="reveal">
-          <p>Four years at <strong>Optum</strong>, from intern to Data Scientist. I sit where <em>data science meets engineering</em> — framing the business problem, wrangling the data, picking the right model, then owning it all the way to production.</p>
+          <p>Four years at <strong>Optum</strong>, from intern to Data Scientist. I sit where <em>data science meets engineering</em>: framing the business problem, wrangling the data, picking the right model, then owning it all the way to production.</p>
           <p>Lately that means <strong>retrieval-augmented generation</strong>, agentic workflows over <strong>Snowflake</strong>, and <strong>entity resolution</strong> that makes three messy systems agree on who a provider actually is.</p>
           <p>Based in <strong>Bangalore</strong>. Graduate of all three tracks of Optum's GenAI Dojo.</p>
         </div>
         <div class="kpis reveal">
-          <div class="kpi"><b class="count" data-to="2" data-pre="$" data-suf="M+">$2M+</b><span>projected annual savings — GenAI call center</span></div>
-          <div class="kpi"><b class="count" data-to="1" data-pre="$" data-suf="M">$1M</b><span>incremental revenue — Salesforce automation</span></div>
-          <div class="kpi"><b class="count" data-to="98" data-suf="%">98%</b><span>field accuracy — GenAI invoice processing</span></div>
+          <div class="kpi"><b class="count" data-to="2" data-pre="$" data-suf="M+">$2M+</b><span>projected annual savings, GenAI call center</span></div>
+          <div class="kpi"><b class="count" data-to="1" data-pre="$" data-suf="M">$1M</b><span>incremental revenue, Salesforce automation</span></div>
+          <div class="kpi"><b class="count" data-to="98" data-suf="%">98%</b><span>field accuracy, GenAI invoice processing</span></div>
           <div class="kpi"><b class="count" data-to="140" data-suf="+">140+</b><span>manual hours saved every day</span></div>
         </div>
       </div>
@@ -317,12 +320,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="sec-head reveal"><span class="num">02</span><h2>Where I've <em>worked</em></h2></div>
 
       <div class="xp reveal">
-        <div class="when"><b>Feb 2025 — Now</b>Chennai, TN</div>
+        <div class="when"><b>Feb 2025 - Now</b>Chennai, TN</div>
         <div>
           <h3>Data Scientist 1</h3>
           <div class="org">Optum Health &amp; Technology</div>
           <ul>
-            <li>Led design and delivery of <strong>Research Intelligence</strong>, a provider-contact research tool unifying CRM, provider-database and directory data into one search — an estimated <strong>84 FTE</strong> of capacity savings.</li>
+            <li>Led design and delivery of <strong>Research Intelligence</strong>, a provider-contact research tool unifying CRM, provider-database and directory data into one search, an estimated <strong>84 FTE</strong> of capacity savings.</li>
             <li>Designed the data model and Snowflake pipelines, including <strong>entity matching</strong> across provider locations, practices and tax IDs with full source traceability.</li>
             <li>Architected an internal <strong>RAG analytics chatbot</strong> on Snowflake, MCP Server and FastAPI, automating data visualization for 20+ stakeholders.</li>
             <li>Engineered a GenAI call-center system automating pre- and post-call workflows, projected at <strong>$2M+</strong> in annual savings.</li>
@@ -333,7 +336,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
 
       <div class="xp reveal">
-        <div class="when"><b>Jul 2023 — Feb 2025</b>Chennai, TN</div>
+        <div class="when"><b>Jul 2023 - Feb 2025</b>Chennai, TN</div>
         <div>
           <h3>Associate Data Scientist</h3>
           <div class="org">Optum Health &amp; Technology</div>
@@ -348,7 +351,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
 
       <div class="xp reveal">
-        <div class="when"><b>Jan 2023 — Jul 2023</b>Chennai, TN</div>
+        <div class="when"><b>Jan 2023 - Jul 2023</b>Chennai, TN</div>
         <div>
           <h3>Data Science Intern</h3>
           <div class="org">Optum Health &amp; Technology</div>
@@ -373,7 +376,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="proj-body">
             <div class="kicker">Optum · 2025</div>
             <h3>Research Intelligence</h3>
-            <p>Three systems, three versions of the same doctor. Entity matching across locations, practices and tax IDs collapses them into one traceable provider record — and one search for outreach teams.</p>
+            <p>Three systems, three versions of the same doctor. Entity matching across locations, practices and tax IDs collapses them into one traceable provider record and one search for outreach teams.</p>
             <div class="stack"><span>Snowflake</span><span>Entity Resolution</span><span>Data Modeling</span><span>Python</span></div>
           </div>
         </article>
@@ -396,7 +399,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="proj-body">
             <div class="kicker">Optum · 2024</div>
             <h3>GenAI Invoice Processing</h3>
-            <p>LLM extraction with FAISS vector search pulls key fields from invoices at 98% accuracy — taking 140+ hours of manual keying off the team every single day.</p>
+            <p>LLM extraction with FAISS vector search pulls key fields from invoices at 98% accuracy, taking 140+ hours of manual keying off the team every single day.</p>
             <div class="stack"><span>LLMs</span><span>FAISS</span><span>Python</span><span>SQL</span></div>
           </div>
         </article>
@@ -404,7 +407,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <article class="proj reveal">
           <div class="viz"><span class="badge">text2sql.chat</span>
             <div class="sql"><div class="nl" id="sqlQ"></div><pre id="sqlOut"></pre>
-              <div class="foot"><span>latency <b id="sqlLat">—</b></span><span class="cache" id="sqlCache">cache miss</span><span>acc <b>90%</b></span></div></div>
+              <div class="foot"><span>latency <b id="sqlLat">-</b></span><span class="cache" id="sqlCache">cache miss</span><span>acc <b>90%</b></span></div></div>
           </div>
           <div class="proj-body">
             <div class="kicker">Side project · 2025</div>
@@ -445,14 +448,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap process">
       <div class="process-left">
         <div class="sec-head" style="margin-bottom:0"><span class="num">05</span><h2>How I <em>work</em></h2></div>
-        <p>Six steps I run on every problem — scroll to walk through them.</p>
+        <p>Six steps I run on every problem. Scroll to walk through them.</p>
         <div class="prog"><i id="progBar"></i></div>
       </div>
       <div id="steps">
-        <div class="step"><span class="n">01 / frame</span><h3>Start from the dollar, not the dataset.</h3><p>What decision changes if this works? I size the impact first — FTE, revenue, savings — so the model has a target worth hitting.</p></div>
+        <div class="step"><span class="n">01 / frame</span><h3>Start from the dollar, not the dataset.</h3><p>What decision changes if this works? I size the impact first (FTE, revenue, savings) so the model has a target worth hitting.</p></div>
         <div class="step"><span class="n">02 / audit</span><h3>Make the data honest.</h3><p>Profile, dedupe, reconcile. In healthcare most of the win is here: matching the same provider across systems before any model sees it.</p></div>
         <div class="step"><span class="n">03 / baseline</span><h3>Beat a dumb baseline first.</h3><p>Rules, regex, a <code>LogisticRegression()</code>. If the LLM can't beat it, the LLM doesn't ship.</p></div>
-        <div class="step"><span class="n">04 / model</span><h3>Pick the smallest thing that works.</h3><p>Classical ML, retrieval, fine-tuning or an agent — chosen on accuracy, latency and cost per call, measured with real eval sets.</p></div>
+        <div class="step"><span class="n">04 / model</span><h3>Pick the smallest thing that works.</h3><p>Classical ML, retrieval, fine-tuning or an agent, chosen on accuracy, latency and cost per call, measured with real eval sets.</p></div>
         <div class="step"><span class="n">05 / ship</span><h3>Production or it didn't happen.</h3><p>FastAPI services, Snowflake pipelines, AWS Glue jobs, CI. Monitored, versioned, owned.</p></div>
         <div class="step"><span class="n">06 / measure</span><h3>Report the impact in money.</h3><p>Hours saved, revenue added, errors avoided. Then iterate on whatever moves that number most.</p></div>
       </div>
@@ -467,7 +470,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div><h4>GenAI &amp; LLMs</h4><div class="tags">
           <span class="tag" data-used="RAG chatbot · invoice AI">RAG</span><span class="tag" data-used="Call-center automation">Agentic AI</span><span class="tag" data-used="Snowflake MCP server">MCP</span><span class="tag" data-used="Text-to-SQL chatbot">LangChain</span><span class="tag">Hugging Face</span><span class="tag">Knowledge Graphs</span></div></div>
         <div><h4>Machine Learning</h4><div class="tags">
-          <span class="tag" data-used="NLP extraction — $600K saved">NLP</span><span class="tag" data-used="Research Intelligence">Entity Resolution</span><span class="tag">Ranking Models</span><span class="tag">Deep Learning</span><span class="tag">PyTorch</span><span class="tag">spaCy</span><span class="tag">Transformers</span></div></div>
+          <span class="tag" data-used="NLP extraction, $600K saved">NLP</span><span class="tag" data-used="Research Intelligence">Entity Resolution</span><span class="tag">Ranking Models</span><span class="tag">Deep Learning</span><span class="tag">PyTorch</span><span class="tag">spaCy</span><span class="tag">Transformers</span></div></div>
         <div><h4>Data &amp; Code</h4><div class="tags">
           <span class="tag" data-used="Everything">Python</span><span class="tag">SQL</span><span class="tag">PySpark</span><span class="tag" data-used="Research Intelligence pipelines">Snowflake</span><span class="tag" data-used="RAG chatbot API">FastAPI</span><span class="tag" data-used="Semantic cache · invoice search">FAISS</span></div></div>
         <div><h4>Cloud &amp; Delivery</h4><div class="tags">
@@ -484,7 +487,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="cred"><span class="yr">Feb 2026</span><h4>Advanced Topics in AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
         <div class="cred"><span class="yr">Dec 2025</span><h4>Machine Learning</h4><p>GenAI Dojo · Optum Tech University</p></div>
         <div class="cred"><span class="yr">Sep 2025</span><h4>Generative AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
-        <div class="cred wide"><div><span class="yr">Innovation</span><h4>Semi-finalist, Optum iFactor 4.0</h4><p>Out of 500+ cross-functional teams</p></div><div style="text-align:right"><span class="yr">2019 — 2023</span><h4 style="font-size:22px">B.Tech ECE · Data Science</h4><p>IIIT Sri City</p></div></div>
+        <div class="cred wide"><div><span class="yr">Innovation</span><h4>Semi-finalist, Optum iFactor 4.0</h4><p>Out of 500+ cross-functional teams</p></div><div style="text-align:right"><span class="yr">2019 - 2023</span><h4 style="font-size:22px">B.Tech ECE · Data Science</h4><p>IIIT Sri City</p></div></div>
       </div>
     </div>
   </section>
@@ -610,10 +613,10 @@ function setup(cv){const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv
 (function(){
   const f=[['invoice_no','INV-20931',.99],['vendor','Medline Inc.',.98],['amount','$14,280.00',.97],['due_date','2026-01-15',.99]];
   const box=document.getElementById('fields'), hls=[...document.querySelectorAll('#doc .hl')];
-  box.innerHTML=f.map(([k])=>`<div class="field"><small><span>${k}</span><span class="v">—</span></small><div class="bar"><i></i></div></div>`).join('');
+  box.innerHTML=f.map(([k])=>`<div class="field"><small><span>${k}</span><span class="v">-</span></small><div class="bar"><i></i></div></div>`).join('');
   const rows=[...box.children];
   function run(){
-    rows.forEach(r=>{r.querySelector('i').style.width='0';r.querySelector('.v').textContent='—'}); hls.forEach(h=>h.classList.remove('on'));
+    rows.forEach(r=>{r.querySelector('i').style.width='0';r.querySelector('.v').textContent='-'}); hls.forEach(h=>h.classList.remove('on'));
     f.forEach(([k,v,c],i)=>setTimeout(()=>{hls[i].classList.add('on'); rows[i].querySelector('.v').textContent=v+' · '+c.toFixed(2); rows[i].querySelector('i').style.width=(c*100)+'%';},reduce?0:600+i*700));
   }
   run(); if(!reduce) setInterval(run,5200);
