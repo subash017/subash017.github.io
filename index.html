@@ -1,448 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shoppable</title>
-    <link
-      rel="stylesheet"
-      href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
-    />
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subash Jayakumar — Data Scientist</title>
+<meta name="description" content="Subash Jayakumar — Data Scientist at Optum building GenAI, RAG and data products for healthcare.">
+<meta property="og:title" content="Subash Jayakumar — Data Scientist">
+<meta property="og:description" content="GenAI, RAG and data products for healthcare at Optum.">
+<meta property="og:url" content="https://subashjayakumar.dev">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f0e; --panel:#141716; --line:#232826; --text:#e7ebe8; --muted:#8e9893;
+    --accent:#7ee2a8; --accent-dim:#2b4a39;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
+  nav{position:sticky;top:0;z-index:10;background:rgba(13,15,14,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  .logo{font-family:var(--mono);font-size:14px;text-decoration:none;color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+  nav ul a:hover{color:var(--text)}
 
-  <body>
-    <section id="header">
-      <a href="#">
-        <img src="logo.png" class="logo" alt="" />
-      </a>
+  header{padding:96px 0 72px}
+  .tag{font-family:var(--mono);font-size:13px;color:var(--accent);display:inline-flex;align-items:center;gap:8px;margin-bottom:22px}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7vw,68px);line-height:1.05;letter-spacing:-.02em}
+  h1 em{font-style:italic;font-weight:400;color:var(--accent)}
+  .lede{max-width:600px;margin-top:24px;font-size:18px;color:var(--muted)}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);transition:all .2s}
+  .btn.primary{background:var(--accent);color:#0b1a12;border-color:var(--accent)}
+  .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:64px}
+  .stat{padding:22px 20px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--text)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+  .label i{color:var(--accent);font-style:normal}
+  h2{font-family:var(--serif);font-size:32px;font-weight:600;margin-bottom:32px;letter-spacing:-.01em}
+
+  .role{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:28px 0;border-bottom:1px dashed var(--line)}
+  .role:last-child{border-bottom:none}
+  .when{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+  .role h3{font-size:18px;font-weight:600}
+  .role .org{color:var(--accent);font-size:14px;margin:2px 0 14px}
+  .role ul{list-style:none}
+  .role li{position:relative;padding-left:18px;margin-bottom:9px;color:#c4cbc7;font-size:15px}
+  .role li::before{content:"→";position:absolute;left:0;color:var(--accent-dim)}
+  .role li strong{color:var(--text);font-weight:600}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;transition:border-color .2s}
+  .card:hover{border-color:var(--accent-dim)}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card .stack{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:14px}
+  .card p{color:#c4cbc7;font-size:15px;margin-bottom:8px}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px}
+  .skills h4{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:#c4cbc7}
+
+  .list{list-style:none}
+  .list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .list li span:last-child{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+
+  .contact{text-align:center;padding:96px 0}
+  .contact h2{font-size:clamp(30px,5vw,44px);margin-bottom:14px}
+  .contact p{color:var(--muted);margin-bottom:30px}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center}
+
+  @media (max-width:680px){
+    nav ul{display:none}
+    header{padding:64px 0 48px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .role{grid-template-columns:1fr;gap:6px}
+    .skills{grid-template-columns:1fr}
+    .list li{flex-direction:column;gap:2px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">subashjayakumar.dev</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <div class="tag">Data Scientist @ Optum</div>
+    <h1>Subash Jayakumar.<br>I build <em>GenAI</em> that saves real hours.</h1>
+    <p class="lede">Data scientist in healthcare tech. I design RAG systems, LLM pipelines and Snowflake data products that turn messy provider, claims and call-center data into tools people actually use.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:jsubash016@gmail.com">Get in touch</a>
+      <a class="btn" href="https://linkedin.com/in/jsubash" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/subash017" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>$2M+</b><span>projected annual savings, GenAI call center</span></div>
+      <div class="stat"><b>84 FTE</b><span>capacity saved, Research Intelligence</span></div>
+      <div class="stat"><b>98%</b><span>field accuracy, GenAI invoice processing</span></div>
+      <div class="stat"><b>140+</b><span>manual hours saved daily</span></div>
+    </div>
+  </header>
+
+  <section id="work">
+    <div class="label"><i>01</i> / Experience</div>
+    <h2>Where I've worked</h2>
+
+    <div class="role">
+      <div class="when">Feb 2025 — Now</div>
       <div>
-        <ul id="navbar">
-          <li><a class="active" href="index.html">Home</a></li>
-          <li><a href="shop.html">Shop</a></li>
-          <li><a href="blog.html">Blog</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li id="lg-bag">
-            <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
-          </li>
-          <a href="#" id="close"><i class="far fa-times"></i></a>
+        <h3>Data Scientist 1</h3>
+        <div class="org">Optum Health &amp; Technology</div>
+        <ul>
+          <li>Led design and delivery of <strong>Research Intelligence</strong>, a provider-contact research tool unifying CRM, provider-database and directory data into one search — an estimated <strong>84 FTE</strong> of capacity savings.</li>
+          <li>Built the data model and Snowflake pipelines, including entity matching across provider locations, practices and tax IDs with full source traceability.</li>
+          <li>Architected an internal <strong>RAG analytics chatbot</strong> on Snowflake, MCP Server and FastAPI, automating data visualization for 20+ stakeholders.</li>
+          <li>Engineered a GenAI call-center system automating pre- and post-call workflows, projected at <strong>$2M+</strong> in annual savings.</li>
+          <li>Mentor junior data scientists and set up standardized peer-review workflows.</li>
         </ul>
       </div>
-      <div id="mobile">
-        <a href="cart.html"><i class="far fa-shopping-bag"></i></a>
-        <i id="bar" class="fas fa-outdent"></i>
-      </div>
-    </section>
-    <section id="hero">
-      <h4>Trade-in-offer</h4>
-      <h2>Super value deals</h2>
-      <h1>On all products</h1>
-      <p>Save more with coupons & up to 70% off!</p>
-      <button>Shop Now</button>
-    </section>
-    <section id="feature" class="section-p1">
-      <div class="fe-box">
-        <img src="features/f1.png" alt="" />
-        <h6>Free Shipping</h6>
-      </div>
-      <div class="fe-box">
-        <img src="features/f2.png" alt="" />
-        <h6>Order Online</h6>
-      </div>
-      <div class="fe-box">
-        <img src="features/f3.png" alt="" />
-        <h6>Save Money</h6>
-      </div>
-      <div class="fe-box">
-        <img src="features/f4.png" alt="" />
-        <h6>Promotions for a grab</h6>
-      </div>
-      <div class="fe-box">
-        <img src="features/f5.png" alt="" />
-        <h6>Delighful Sales</h6>
-      </div>
-      <div class="fe-box">
-        <img src="features/f6.png" alt="" />
-        <h6>24*7 Customer Support</h6>
-      </div>
-    </section>
+    </div>
 
-    <section id="product1" class="section-p1">
-      <h2>Featured Products</h2>
-      <p>Summer Collection - Trendy Designs</p>
-      <div class="pro-container">
-        <div class="pro">
-          <img src="products/f1.jpg" alt="" />
-          <div class="des">
-            <span>Wrangler</span>
-            <h5>Cartoon Astronaut T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$39</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/f2.jpg" alt="" />
-          <div class="des">
-            <span>Flying Machine</span>
-            <h5>Flowery Design T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$38</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/f3.jpg" alt="" />
-          <div class="des">
-            <span>Van Heusen</span>
-            <h5>Rose Designed T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$39</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/f4.jpg" alt="" />
-          <div class="des">
-            <span>Levi's</span>
-            <h5>Soothing Flower T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$37</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/f5.jpg" alt="" />
-          <div class="des">
-            <span>Zara</span>
-            <h5>Flower Blossom T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$29</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/f6.jpg" alt="" />
-          <div class="des">
-            <span>Tommy Hilfiger</span>
-            <h5>Simple T-Shirts with Innerwear</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$34</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/f7.jpg" alt="" />
-          <div class="des">
-            <span>Peter England</span>
-            <h5>Designer Lehengas</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$25</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/f8.jpg" alt="" />
-          <div class="des">
-            <span>Allen Solly</span>
-            <h5>Simple Kurtas</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$30</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
+    <div class="role">
+      <div class="when">Jul 2023 — Feb 2025</div>
+      <div>
+        <h3>Associate Data Scientist</h3>
+        <div class="org">Optum Health &amp; Technology</div>
+        <ul>
+          <li>Automated net-new code detection in Salesforce, contributing to <strong>$1M</strong> in incremental revenue.</li>
+          <li>Built an NLP extraction solution delivering <strong>$600K</strong> in cost savings.</li>
+          <li>Shipped a GenAI invoice-processing app (Python, SQL, FAISS) with <strong>98%</strong> field accuracy, saving 140+ hours daily.</li>
+          <li>Designed a claims-extraction CI pipeline on AWS Glue, cutting run time by <strong>50%</strong>.</li>
+        </ul>
       </div>
-    </section>
+    </div>
 
-    <section id="banner" class="section-m1">
-      <h4>Incredible Offer</h4>
-      <h2>Up to <span>70% Off</span> - All T-Shirts & Accessories</h2>
-      <button class="normal">Explore More</button>
-    </section>
+    <div class="role">
+      <div class="when">Jan 2023 — Jul 2023</div>
+      <div>
+        <h3>Data Science Intern</h3>
+        <div class="org">Optum Health &amp; Technology</div>
+        <ul>
+          <li>Handled 110 claims-extraction requests across 15+ clients and 30+ projects.</li>
+          <li>Analysis that drove a <strong>17%</strong> improvement in medical-coding accuracy and efficiency.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <section id="product1" class="section-p1">
-      <h2>New Arrivals</h2>
-      <p>Summer Collection - Trendy Designs</p>
-      <div class="pro-container">
-        <div class="pro">
-          <img src="products/n1.jpg" alt="" />
-          <div class="des">
-            <span>Adidas</span>
-            <h5>Simple T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$39</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/n2.jpg" alt="" />
-          <div class="des">
-            <span>Raymond</span>
-            <h5>Designer T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$39</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/n3.jpg" alt="" />
-          <div class="des">
-            <span>Provogue</span>
-            <h5>Simple T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$35</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/n4.jpg" alt="" />
-          <div class="des">
-            <span>Arrow</span>
-            <h5>Designer T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$29</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/n5.jpg" alt="" />
-          <div class="des">
-            <span>Blackberry</span>
-            <h5>Single-Colored T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$31</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/n6.jpg" alt="" />
-          <div class="des">
-            <span>Melange</span>
-            <h5>Half-Pants</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$32</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/n7.jpg" alt="" />
-          <div class="des">
-            <span>H & M</span>
-            <h5>T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$37</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-        <div class="pro">
-          <img src="products/n8.jpg" alt="" />
-          <div class="des">
-            <span>Biba</span>
-            <h5>Dark-Colored T-Shirts</h5>
-            <div class="star">
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-              <i class="fas fa-star"></i>
-            </div>
-            <h4>$35</h4>
-          </div>
-          <a href="#"><i class="fal fa-shopping-cart cart"></i></a>
-        </div>
-      </div>
-    </section>
+  <section id="projects">
+    <div class="label"><i>02</i> / Projects</div>
+    <h2>Things I've built</h2>
+    <div class="card">
+      <h3>LLM-Powered Data Analysis Chatbot</h3>
+      <div class="stack">LangChain · OpenAI · Streamlit · Pandas · FAISS</div>
+      <p>Text-to-SQL pipeline reaching <strong>90% accuracy</strong> on multi-table joins using few-shot prompting and error-correction loops.</p>
+      <p>Semantic caching with FAISS cut average latency by <strong>45%</strong> to under 2 seconds and reduced token costs.</p>
+    </div>
+  </section>
 
-    <section id="sm-banner" class="section-p1">
-      <div class="banner-box">
-        <h4>Crazy Deals</h4>
-        <h2>Buy 1 Get 1 free</h2>
-        <span>The best of the classic outfits is on sale at Cara</span>
-        <button class="white">Learn More</button>
-      </div>
-      <div class="banner-box banner-box2">
-        <h4>spring/summer</h4>
-        <h2>upcoming season</h2>
-        <span>The best of the classic outfits is on sale at Cara</span>
-        <button class="white">Collection</button>
-      </div>
-    </section>
-    <section id="banner3">
-      <div class="banner-box">
-        <h2>SEASONAL SALE</h2>
-        <h3>Winter Collection -50% OFF</h3>
-      </div>
-      <div class="banner-box banner-box2">
-        <h2>NEW FOOTWEAR COLLECTION</h2>
-        <h3>Spring / Summer 2022</h3>
-      </div>
-      <div class="banner-box banner-box3">
-        <h2>T-SHIRTS</h2>
-        <h3>New Trendy Prints</h3>
-      </div>
-    </section>
+  <section id="skills">
+    <div class="label"><i>03</i> / Toolkit</div>
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h4>Generative AI &amp; LLMs</h4><div class="chips"><span class="chip">RAG</span><span class="chip">Agentic AI</span><span class="chip">MCP</span><span class="chip">LangChain</span><span class="chip">Hugging Face</span><span class="chip">Knowledge Graphs</span></div></div>
+      <div><h4>Machine Learning</h4><div class="chips"><span class="chip">NLP</span><span class="chip">Deep Learning</span><span class="chip">Entity Resolution</span><span class="chip">Ranking Models</span><span class="chip">PyTorch</span><span class="chip">spaCy</span></div></div>
+      <div><h4>Data &amp; Programming</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">Snowflake</span><span class="chip">FastAPI</span><span class="chip">FAISS</span></div></div>
+      <div><h4>Cloud, BI &amp; Automation</h4><div class="chips"><span class="chip">AWS</span><span class="chip">Git</span><span class="chip">Tableau</span><span class="chip">Streamlit</span><span class="chip">Power Automate</span></div></div>
+    </div>
+  </section>
 
-    <section id="newsletter" class="section-p1 section-m1">
-      <div class="newstext">
-        <h4>Sign Up For Newsletters</h4>
-        <p>
-          Get E-mail updates about our latest shop and
-          <span>special offers</span>
-        </p>
-      </div>
-      <div class="form">
-        <input type="text" placeholder="Your email address" />
-        <button class="normal">Sign Up</button>
-      </div>
-    </section>
+  <section>
+    <div class="label"><i>04</i> / Credentials</div>
+    <h2>Certifications &amp; education</h2>
+    <ul class="list">
+      <li><span>Advanced Topics in AI (GenAI) Dojo — Optum Tech University</span><span>Feb 2026</span></li>
+      <li><span>Machine Learning (GenAI) Dojo — Optum Tech University</span><span>Dec 2025</span></li>
+      <li><span>Generative AI Dojo — Optum Tech University</span><span>Sep 2025</span></li>
+      <li><span>Semi-finalist, Optum iFactor 4.0 (500+ teams)</span><span>Innovation</span></li>
+      <li><span>B.Tech ECE, Data Science Specialization — IIIT Sri City</span><span>2019 — 2023</span></li>
+    </ul>
+  </section>
 
-    <footer class="section-p1">
-      <div class="col">
-        <img class="logo" src="logo.png" alt="" />
-        <h4>Contact</h4>
-        <p>
-          <strong>Address:</strong> 562 Wellington Road, Street 32, San
-          Francisco
-        </p>
-        <p><strong>Phone:</strong> +01 2222 365 /(+91) 01 2345 6789</p>
-        <p><strong>Hours:</strong> 10:00-18:00, Mon - Sat</p>
-        <div class="follow">
-          <h4>Follow Us</h4>
-          <div class="icon">
-            <i class="fab fa-facebook-f"></i>
-            <i class="fab fa-twitter"></i>
-            <i class="fab fa-instagram"></i>
-            <i class="fab fa-pinterest-p"></i>
-            <i class="fab fa-youtube"></i>
-          </div>
-        </div>
-      </div>
-      <div class="col">
-        <h4>About</h4>
-        <a href="#">About Us</a>
-        <a href="#">Delivery Information</a>
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms & Conditions</a>
-        <a href="#">Contact Us</a>
-      </div>
+  <section id="contact" class="contact">
+    <h2>Let's build something.</h2>
+    <p>Open to collaborations, GenAI consulting and interesting data problems.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:jsubash016@gmail.com">jsubash016@gmail.com</a>
+      <a class="btn" href="https://linkedin.com/in/jsubash" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/subash017" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+</main>
 
-      <div class="col">
-        <h4>My Account</h4>
-        <a href="#">Sign In</a>
-        <a href="#">View Cart</a>
-        <a href="#">My Wishlist</a>
-        <a href="#">Track My Order</a>
-        <a href="#">Help</a>
-      </div>
-
-      <div class="col install">
-        <h4>Install App</h4>
-        <p>From App Store or Google Play</p>
-        <div class="row">
-          <img src="pay/app.jpg" alt="" />
-          <img src="pay/play.jpg" alt="" />
-        </div>
-        <p>Secured Payment Gateways</p>
-        <img src="pay/pay.png" alt="" />
-      </div>
-      <div class="copyright">
-        <p>© 2021, Tech2 etc - HTML CSS Ecommerce</p>
-      </div>
-    </footer>
-
-    <script src="script.js" class="section-p1"></script>
-  </body>
+<footer>© 2026 Subash Jayakumar · Bangalore, India</footer>
+</body>
 </html>
