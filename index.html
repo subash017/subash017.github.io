@@ -4,219 +4,681 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subash Jayakumar — Data Scientist</title>
-<meta name="description" content="Subash Jayakumar — Data Scientist at Optum building GenAI, RAG and data products for healthcare.">
+<meta name="description" content="Subash Jayakumar — Data Scientist at Optum. GenAI, RAG and data products for healthcare that ship to production.">
+<meta name="theme-color" content="#f4f2ec">
 <meta property="og:title" content="Subash Jayakumar — Data Scientist">
-<meta property="og:description" content="GenAI, RAG and data products for healthcare at Optum.">
+<meta property="og:description" content="GenAI, RAG and data products for healthcare that ship to production.">
 <meta property="og:url" content="https://subashjayakumar.dev">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0d0f0e; --panel:#141716; --line:#232826; --text:#e7ebe8; --muted:#8e9893;
-    --accent:#7ee2a8; --accent-dim:#2b4a39;
-    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+:root{
+  --paper:#f4f2ec; --paper2:#ebe8df; --card:#fbfaf6; --ink:#151514; --ink2:#55534d; --ink3:#8a877e;
+  --line:#d9d5c9; --accent:#e4572e; --accent-soft:#f6d9cd; --teal:#1f6f5c; --teal-soft:#d3e6df;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+.mono{font-family:var(--mono)}
 
-  nav{position:sticky;top:0;z-index:10;background:rgba(13,15,14,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-  .logo{font-family:var(--mono);font-size:14px;text-decoration:none;color:var(--accent)}
-  nav ul{display:flex;gap:22px;list-style:none}
-  nav ul a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
-  nav ul a:hover{color:var(--text)}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(244,242,236,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px}
+.logo i{width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:17px}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{text-decoration:none;font-size:14px;color:var(--ink2);transition:color .2s}
+nav ul a:hover{color:var(--accent)}
+.clock{font-family:var(--mono);font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.clock::before{content:"";width:7px;height:7px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 3px rgba(47,179,107,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(47,179,107,0)}}
 
-  header{padding:96px 0 72px}
-  .tag{font-family:var(--mono);font-size:13px;color:var(--accent);display:inline-flex;align-items:center;gap:8px;margin-bottom:22px}
-  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-  h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7vw,68px);line-height:1.05;letter-spacing:-.02em}
-  h1 em{font-style:italic;font-weight:400;color:var(--accent)}
-  .lede{max-width:600px;margin-top:24px;font-size:18px;color:var(--muted)}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-  .btn{font-size:14px;font-weight:500;padding:11px 18px;border-radius:8px;text-decoration:none;border:1px solid var(--line);transition:all .2s}
-  .btn.primary{background:var(--accent);color:#0b1a12;border-color:var(--accent)}
-  .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:84px 0 56px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);display:flex;gap:10px;align-items:center;margin-bottom:26px}
+.eyebrow b{background:var(--ink);color:var(--paper);padding:4px 9px;border-radius:4px;font-weight:500}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.6vw,88px);line-height:.95;letter-spacing:-.02em}
+h1 .l2{display:block;font-style:italic;color:var(--accent)}
+.split span{display:block;opacity:0;transform:translateY(40%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.lede{max-width:540px;font-size:18px;color:var(--ink2);margin-top:28px}
+.lede strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;padding:13px 20px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);transition:all .25s}
+.btn.dark{background:var(--ink);color:var(--paper)}
+.btn.dark:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:64px}
-  .stat{padding:22px 20px;border-right:1px solid var(--line)}
-  .stat:last-child{border-right:none}
-  .stat b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;color:var(--text)}
-  .stat span{font-size:13px;color:var(--muted)}
+/* training panel */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -30px rgba(20,20,19,.25);overflow:hidden}
+.panel-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i:first-child{background:var(--accent)}
+#lossCanvas{display:block;width:100%;height:230px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.metrics div{padding:12px 16px;border-right:1px solid var(--line)}
+.metrics div:last-child{border-right:none}
+.metrics small{display:block;font-family:var(--mono);font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.metrics b{font-family:var(--mono);font-size:18px;font-weight:500}
+.legend{display:flex;gap:14px;padding:10px 16px 0;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:14px;height:2px;margin-right:6px;vertical-align:middle;background:var(--ink)}
+.legend span.v::before{background:var(--accent)}
 
-  section{padding:72px 0;border-top:1px solid var(--line)}
-  .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
-  .label i{color:var(--accent);font-style:normal}
-  h2{font-family:var(--serif);font-size:32px;font-weight:600;margin-bottom:32px;letter-spacing:-.01em}
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--ink);color:var(--paper);position:relative;z-index:1}
+.ticker-track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.ticker span{font-family:var(--serif);font-size:30px;padding:14px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.ticker span::after{content:"✦";font-size:14px;color:var(--accent)}
+.ticker span:nth-child(even){font-style:italic}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-  .role{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:28px 0;border-bottom:1px dashed var(--line)}
-  .role:last-child{border-bottom:none}
-  .when{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
-  .role h3{font-size:18px;font-weight:600}
-  .role .org{color:var(--accent);font-size:14px;margin:2px 0 14px}
-  .role ul{list-style:none}
-  .role li{position:relative;padding-left:18px;margin-bottom:9px;color:#c4cbc7;font-size:15px}
-  .role li::before{content:"→";position:absolute;left:0;color:var(--accent-dim)}
-  .role li strong{color:var(--text);font-weight:600}
+/* sections */
+section{padding:110px 0;position:relative;z-index:1}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:54px;flex-wrap:wrap}
+.num{font-family:var(--mono);font-size:13px;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,68px);line-height:1;letter-spacing:-.015em}
+h2 em{color:var(--accent)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
 
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;transition:border-color .2s}
-  .card:hover{border-color:var(--accent-dim)}
-  .card h3{font-size:18px;margin-bottom:6px}
-  .card .stack{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:14px}
-  .card p{color:#c4cbc7;font-size:15px;margin-bottom:8px}
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.about p{font-size:22px;line-height:1.45;color:var(--ink2);margin-bottom:18px}
+.about p strong{color:var(--ink);font-weight:500}
+.about p em{font-family:var(--serif);font-size:1.15em;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .3s,border-color .3s}
+.kpi:hover{transform:translateY(-4px);border-color:var(--ink)}
+.kpi b{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;display:block}
+.kpi span{font-size:13px;color:var(--ink2);display:block;margin-top:8px}
 
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 32px}
-  .skills h4{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
-  .chip{font-family:var(--mono);font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;color:#c4cbc7}
+/* experience */
+.xp{display:grid;grid-template-columns:200px 1fr 190px;gap:36px;padding:38px 0;border-top:1px solid var(--line);align-items:start}
+.xp:last-child{border-bottom:1px solid var(--line)}
+.xp .when{font-family:var(--mono);font-size:12px;color:var(--ink3);padding-top:8px}
+.xp .when b{display:block;color:var(--ink);font-weight:500;font-size:13px;margin-bottom:4px}
+.xp h3{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.xp .org{color:var(--teal);font-size:14px;margin:4px 0 18px;font-weight:500}
+.xp ul{list-style:none}
+.xp li{padding-left:22px;position:relative;margin-bottom:10px;color:var(--ink2);font-size:15.5px}
+.xp li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border:1.5px solid var(--accent);border-radius:2px;transform:rotate(45deg)}
+.xp li strong{color:var(--ink);font-weight:600}
+.callout{text-align:right}
+.callout b{font-family:var(--serif);font-weight:400;font-size:64px;line-height:.9;color:var(--accent);display:block}
+.callout span{font-size:12px;color:var(--ink2);font-family:var(--mono)}
 
-  .list{list-style:none}
-  .list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-  .list li span:last-child{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+/* work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
+.proj:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(20,20,19,.3)}
+.viz{height:220px;background:var(--ink);color:var(--paper);position:relative;overflow:hidden;font-family:var(--mono);font-size:12px}
+.viz canvas{display:block;width:100%;height:100%}
+.viz .badge{position:absolute;top:12px;left:14px;font-size:11px;color:#a8a59c;letter-spacing:.05em}
+.viz .badge::before{content:"● ";color:#2fb36b}
+.proj-body{padding:24px 26px 26px;flex:1;display:flex;flex-direction:column}
+.proj-body .kicker{font-family:var(--mono);font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em}
+.proj-body h3{font-size:22px;font-weight:600;margin:6px 0 10px;letter-spacing:-.01em}
+.proj-body p{color:var(--ink2);font-size:15px;margin-bottom:16px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.stack span{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:999px;background:var(--paper2);color:var(--ink2)}
 
-  .contact{text-align:center;padding:96px 0}
-  .contact h2{font-size:clamp(30px,5vw,44px);margin-bottom:14px}
-  .contact p{color:var(--muted);margin-bottom:30px}
-  .contact .cta{justify-content:center}
-  footer{border-top:1px solid var(--line);padding:26px 0;font-family:var(--mono);font-size:12px;color:var(--muted);text-align:center}
+/* terminal feed */
+.feed{position:absolute;inset:40px 16px 14px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;overflow:hidden}
+.feed div{opacity:0;animation:fadeIn .4s forwards;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feed .q{color:#f1efe8}.feed .s{color:#8fd3b6}.feed .w{color:#f2a37f}.feed .d{color:#7f7c74}
+@keyframes fadeIn{to{opacity:1}}
 
-  @media (max-width:680px){
-    nav ul{display:none}
-    header{padding:64px 0 48px}
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .stat:nth-child(2){border-right:none}
-    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-    .role{grid-template-columns:1fr;gap:6px}
-    .skills{grid-template-columns:1fr}
-    .list li{flex-direction:column;gap:2px}
-  }
+/* invoice */
+.doc{position:absolute;left:18px;top:40px;bottom:16px;width:44%;background:#f4f2ec;border-radius:6px;padding:12px;color:#151514}
+.doc i{display:block;height:6px;background:#d9d5c9;border-radius:3px;margin-bottom:7px}
+.doc i.hl{background:var(--accent);opacity:.25;transition:opacity .3s}
+.doc i.hl.on{opacity:1}
+.fields{position:absolute;right:18px;top:40px;width:44%;display:flex;flex-direction:column;gap:9px}
+.field{font-size:11px}
+.field small{color:#7f7c74;display:flex;justify-content:space-between}
+.bar{height:5px;background:#2a2a28;border-radius:3px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#8fd3b6;transition:width .8s ease}
+
+/* sql */
+.sql{position:absolute;inset:40px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.sql .nl{color:#f1efe8;font-family:var(--sans);font-size:14px}
+.sql pre{color:#8fd3b6;font-family:var(--mono);font-size:12px;white-space:pre-wrap;min-height:66px}
+.sql pre .k{color:#f2a37f}
+.sql .foot{display:flex;gap:14px;font-size:11px;color:#7f7c74;margin-top:auto}
+.sql .foot b{color:#f1efe8;font-weight:500}
+.cache{padding:2px 7px;border-radius:4px;background:#2a2a28}
+.cache.hit{background:#1f6f5c;color:#fff}
+
+/* system map */
+.map-wrap{display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+.map-ctrl p{color:var(--ink2);font-size:15px;margin-bottom:20px}
+.trace{display:block;width:100%;text-align:left;font:500 14px var(--sans);padding:13px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:9px;cursor:pointer;transition:all .2s;color:var(--ink)}
+.trace small{display:block;font-family:var(--mono);font-size:11px;color:var(--ink3);font-weight:400;margin-top:2px}
+.trace:hover{border-color:var(--ink)}
+.trace.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.trace.on small{color:#a8a59c}
+.map{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.map svg{width:100%;height:auto;display:block}
+.map .node rect{fill:var(--paper);stroke:var(--line);stroke-width:1.2;transition:all .35s}
+.map .node text{font:500 12px var(--sans);fill:var(--ink2);transition:fill .35s}
+.map .node .sub{font:400 9.5px var(--mono);fill:var(--ink3)}
+.map .node.on rect{fill:var(--ink);stroke:var(--ink)}
+.map .node.on text{fill:var(--paper)}
+.map .node.on .sub{fill:#a8a59c}
+.map path{fill:none;stroke:var(--line);stroke-width:1.5;transition:stroke .35s}
+.map path.on{stroke:var(--accent);stroke-width:2;stroke-dasharray:6 6;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.map .col{font:400 10px var(--mono);fill:var(--ink3);letter-spacing:.08em}
+
+/* process */
+.process{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.process-left{position:sticky;top:110px;align-self:start}
+.process-left p{color:var(--ink2);font-size:17px;margin-top:22px;max-width:360px}
+.prog{height:3px;background:var(--line);border-radius:2px;margin-top:30px;max-width:360px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.step{padding:34px 0;border-top:1px solid var(--line);opacity:.28;transition:opacity .5s}
+.step.active{opacity:1}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:36px;margin:6px 0 10px;line-height:1.05}
+.step p{color:var(--ink2);font-size:16px;max-width:520px}
+.step code{font-family:var(--mono);font-size:12.5px;background:var(--paper2);padding:2px 6px;border-radius:4px;color:var(--ink)}
+
+/* skills */
+.skillgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.skillgrid h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:14px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{position:relative;font-size:14px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:default;transition:all .2s}
+.tag:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tag[data-used]:hover::after{content:attr(data-used);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:5}
+
+/* creds */
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cred{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.cred .yr{font-family:var(--mono);font-size:11px;color:var(--accent)}
+.cred h4{font-size:17px;font-weight:600;margin:8px 0 4px}
+.cred p{font-size:13.5px;color:var(--ink2)}
+.cred.wide{grid-column:span 3;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cred.wide p{color:#a8a59c}
+.cred.wide h4{font-family:var(--serif);font-weight:400;font-size:30px;margin:4px 0}
+
+/* contact */
+.contact{text-align:center;padding:140px 0 120px}
+.contact h2{font-size:clamp(56px,10vw,150px);line-height:.9}
+.contact p{color:var(--ink2);font-size:18px;margin:26px auto 36px;max-width:480px}
+.mail{font-family:var(--serif);font-size:clamp(26px,4vw,44px);text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:4px;transition:color .2s}
+.mail:hover{color:var(--accent)}
+.contact .cta{justify-content:center;margin-top:36px}
+footer{border-top:1px solid var(--line);padding:24px 0;font-family:var(--mono);font-size:12px;color:var(--ink3);position:relative;z-index:1}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero,.about,.map-wrap,.process{grid-template-columns:1fr}
+  .hero{padding:56px 0 44px;gap:36px}
+  .xp{grid-template-columns:1fr;gap:10px}
+  .callout{text-align:left;order:-1}
+  .callout b{font-size:52px}
+  .work{grid-template-columns:1fr}
+  .skillgrid{grid-template-columns:1fr 1fr}
+  .creds{grid-template-columns:1fr}
+  .cred.wide{grid-column:auto;flex-direction:column;align-items:flex-start}
+  .process-left{position:static}
+  section{padding:80px 0}
+  .about p{font-size:19px}
+  .step{opacity:1}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .skillgrid{grid-template-columns:1fr}
+  .kpi b{font-size:42px}
+  .ticker span{font-size:24px}
+  .tag[data-used]:hover::after{left:0;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.split span{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo">subashjayakumar.dev</a>
+    <a href="#top" class="logo"><i>S</i>Subash Jayakumar</a>
     <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#work">Work</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#system">System</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <div class="clock" id="clock">BLR —:— IST</div>
   </div>
 </nav>
 
-<main class="wrap">
-  <header>
-    <div class="tag">Data Scientist @ Optum</div>
-    <h1>Subash Jayakumar.<br>I build <em>GenAI</em> that saves real hours.</h1>
-    <p class="lede">Data scientist in healthcare tech. I design RAG systems, LLM pipelines and Snowflake data products that turn messy provider, claims and call-center data into tools people actually use.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:jsubash016@gmail.com">Get in touch</a>
-      <a class="btn" href="https://linkedin.com/in/jsubash" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><b>$2M+</b><span>projected annual savings, GenAI call center</span></div>
-      <div class="stat"><b>$1M</b><span>incremental revenue, Salesforce automation</span></div>
-      <div class="stat"><b>98%</b><span>field accuracy, GenAI invoice processing</span></div>
-      <div class="stat"><b>140+</b><span>manual hours saved daily</span></div>
-    </div>
-  </header>
-
-  <section id="work">
-    <div class="label"><i>01</i> / Experience</div>
-    <h2>Where I've worked</h2>
-
-    <div class="role">
-      <div class="when">Feb 2025 — Now</div>
-      <div>
-        <h3>Data Scientist 1</h3>
-        <div class="org">Optum Health &amp; Technology</div>
-        <ul>
-          <li>Led design and delivery of <strong>Research Intelligence</strong>, a provider-contact research tool unifying CRM, provider-database and directory data into one search — an estimated <strong>84 FTE</strong> of capacity savings.</li>
-          <li>Built the data model and Snowflake pipelines, including entity matching across provider locations, practices and tax IDs with full source traceability.</li>
-          <li>Architected an internal <strong>RAG analytics chatbot</strong> on Snowflake, MCP Server and FastAPI, automating data visualization for 20+ stakeholders.</li>
-          <li>Engineered a GenAI call-center system automating pre- and post-call workflows, projected at <strong>$2M+</strong> in annual savings.</li>
-          <li>Mentor junior data scientists and set up standardized peer-review workflows.</li>
-        </ul>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><b>Data Scientist</b> Optum · Healthcare AI</div>
+      <h1 class="split"><span>Models that leave the notebook</span><span class="l2" style="animation-delay:.25s">and earn their keep.</span></h1>
+      <p class="lede">I'm Subash — I build <strong>GenAI, RAG and ML systems</strong> on messy healthcare data: provider records, claims, invoices and call transcripts. The goal is always the same: <strong>a number on the P&amp;L</strong>, not a slide.</p>
+      <div class="cta">
+        <a class="btn dark" href="#work">See the work ↓</a>
+        <a class="btn ghost" href="mailto:jsubash016@gmail.com">Say hello</a>
       </div>
     </div>
 
-    <div class="role">
-      <div class="when">Jul 2023 — Feb 2025</div>
-      <div>
-        <h3>Associate Data Scientist</h3>
-        <div class="org">Optum Health &amp; Technology</div>
-        <ul>
-          <li>Automated net-new code detection in Salesforce, contributing to <strong>$1M</strong> in incremental revenue.</li>
-          <li>Built an NLP extraction solution delivering <strong>$600K</strong> in cost savings.</li>
-          <li>Shipped a GenAI invoice-processing app (Python, SQL, FAISS) with <strong>98%</strong> field accuracy, saving 140+ hours daily.</li>
-          <li>Designed a claims-extraction CI pipeline on AWS Glue, cutting run time by <strong>50%</strong>.</li>
-        </ul>
+    <div class="panel reveal in">
+      <div class="panel-top"><div class="dots"><i></i><i></i><i></i></div><span>train.log — live</span><span id="epoch">epoch 0</span></div>
+      <div class="legend"><span>train_loss</span><span class="v">val_loss</span></div>
+      <canvas id="lossCanvas"></canvas>
+      <div class="metrics">
+        <div><small>val_loss</small><b id="mLoss">—</b></div>
+        <div><small>f1_score</small><b id="mF1">—</b></div>
+        <div><small>p95 latency</small><b id="mLat">—</b></div>
       </div>
     </div>
+  </div>
 
-    <div class="role">
-      <div class="when">Jan 2023 — Jul 2023</div>
-      <div>
-        <h3>Data Science Intern</h3>
-        <div class="org">Optum Health &amp; Technology</div>
-        <ul>
-          <li>Handled 110 claims-extraction requests across 15+ clients and 30+ projects.</li>
-          <li>Analysis that drove a <strong>17%</strong> improvement in medical-coding accuracy and efficiency.</li>
-        </ul>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <!-- 01 About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">01</span><h2>Statistics, <em>shipped.</em></h2></div>
+      <div class="about">
+        <div class="reveal">
+          <p>Four years at <strong>Optum</strong>, from intern to Data Scientist. I sit where <em>data science meets engineering</em> — framing the business problem, wrangling the data, picking the right model, then owning it all the way to production.</p>
+          <p>Lately that means <strong>retrieval-augmented generation</strong>, agentic workflows over <strong>Snowflake</strong>, and <strong>entity resolution</strong> that makes three messy systems agree on who a provider actually is.</p>
+          <p>Based in <strong>Bangalore</strong>. Graduate of all three tracks of Optum's GenAI Dojo.</p>
+        </div>
+        <div class="kpis reveal">
+          <div class="kpi"><b class="count" data-to="2" data-pre="$" data-suf="M+">$2M+</b><span>projected annual savings — GenAI call center</span></div>
+          <div class="kpi"><b class="count" data-to="1" data-pre="$" data-suf="M">$1M</b><span>incremental revenue — Salesforce automation</span></div>
+          <div class="kpi"><b class="count" data-to="98" data-suf="%">98%</b><span>field accuracy — GenAI invoice processing</span></div>
+          <div class="kpi"><b class="count" data-to="140" data-suf="+">140+</b><span>manual hours saved every day</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="projects">
-    <div class="label"><i>02</i> / Projects</div>
-    <h2>Things I've built</h2>
-    <div class="card">
-      <h3>LLM-Powered Data Analysis Chatbot</h3>
-      <div class="stack">LangChain · OpenAI · Streamlit · Pandas · FAISS</div>
-      <p>Text-to-SQL pipeline reaching <strong>90% accuracy</strong> on multi-table joins using few-shot prompting and error-correction loops.</p>
-      <p>Semantic caching with FAISS cut average latency by <strong>45%</strong> to under 2 seconds and reduced token costs.</p>
+  <!-- 02 Experience -->
+  <section id="experience" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">02</span><h2>Where I've <em>worked</em></h2></div>
+
+      <div class="xp reveal">
+        <div class="when"><b>Feb 2025 — Now</b>Chennai, TN</div>
+        <div>
+          <h3>Data Scientist 1</h3>
+          <div class="org">Optum Health &amp; Technology</div>
+          <ul>
+            <li>Led design and delivery of <strong>Research Intelligence</strong>, a provider-contact research tool unifying CRM, provider-database and directory data into one search — an estimated <strong>84 FTE</strong> of capacity savings.</li>
+            <li>Designed the data model and Snowflake pipelines, including <strong>entity matching</strong> across provider locations, practices and tax IDs with full source traceability.</li>
+            <li>Architected an internal <strong>RAG analytics chatbot</strong> on Snowflake, MCP Server and FastAPI, automating data visualization for 20+ stakeholders.</li>
+            <li>Engineered a GenAI call-center system automating pre- and post-call workflows, projected at <strong>$2M+</strong> in annual savings.</li>
+            <li>Mentor junior data scientists; set up standardized peer-review workflows.</li>
+          </ul>
+        </div>
+        <div class="callout"><b>$2M+</b><span>annual savings, projected</span></div>
+      </div>
+
+      <div class="xp reveal">
+        <div class="when"><b>Jul 2023 — Feb 2025</b>Chennai, TN</div>
+        <div>
+          <h3>Associate Data Scientist</h3>
+          <div class="org">Optum Health &amp; Technology</div>
+          <ul>
+            <li>Automated net-new code detection in Salesforce, contributing to <strong>$1M</strong> in incremental revenue.</li>
+            <li>Built an NLP extraction solution delivering <strong>$600K</strong> in cost savings.</li>
+            <li>Shipped a GenAI invoice-processing app (Python, SQL, FAISS) with <strong>98%</strong> field accuracy, saving 140+ hours daily.</li>
+            <li>Designed a claims-extraction CI pipeline on AWS Glue, cutting run time by <strong>50%</strong>.</li>
+          </ul>
+        </div>
+        <div class="callout"><b>$1.6M</b><span>revenue + savings</span></div>
+      </div>
+
+      <div class="xp reveal">
+        <div class="when"><b>Jan 2023 — Jul 2023</b>Chennai, TN</div>
+        <div>
+          <h3>Data Science Intern</h3>
+          <div class="org">Optum Health &amp; Technology</div>
+          <ul>
+            <li>Handled 110 claims-extraction requests across 15+ clients and 30+ projects.</li>
+            <li>Analysis that drove a <strong>17%</strong> improvement in medical-coding accuracy and efficiency.</li>
+          </ul>
+        </div>
+        <div class="callout"><b>17%</b><span>coding accuracy lift</span></div>
+      </div>
     </div>
   </section>
 
-  <section id="skills">
-    <div class="label"><i>03</i> / Toolkit</div>
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h4>Generative AI &amp; LLMs</h4><div class="chips"><span class="chip">RAG</span><span class="chip">Agentic AI</span><span class="chip">MCP</span><span class="chip">LangChain</span><span class="chip">Hugging Face</span><span class="chip">Knowledge Graphs</span></div></div>
-      <div><h4>Machine Learning</h4><div class="chips"><span class="chip">NLP</span><span class="chip">Deep Learning</span><span class="chip">Entity Resolution</span><span class="chip">Ranking Models</span><span class="chip">PyTorch</span><span class="chip">spaCy</span></div></div>
-      <div><h4>Data &amp; Programming</h4><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">Snowflake</span><span class="chip">FastAPI</span><span class="chip">FAISS</span></div></div>
-      <div><h4>Cloud, BI &amp; Automation</h4><div class="chips"><span class="chip">AWS</span><span class="chip">Git</span><span class="chip">Tableau</span><span class="chip">Streamlit</span><span class="chip">Power Automate</span></div></div>
+  <!-- 03 Work -->
+  <section id="work" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">03</span><h2>Selected <em>work</em></h2></div>
+      <div class="work">
+
+        <article class="proj reveal">
+          <div class="viz"><span class="badge">entity_resolution.run</span><canvas id="erCanvas"></canvas></div>
+          <div class="proj-body">
+            <div class="kicker">Optum · 2025</div>
+            <h3>Research Intelligence</h3>
+            <p>Three systems, three versions of the same doctor. Entity matching across locations, practices and tax IDs collapses them into one traceable provider record — and one search for outreach teams.</p>
+            <div class="stack"><span>Snowflake</span><span>Entity Resolution</span><span>Data Modeling</span><span>Python</span></div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="viz"><span class="badge">rag_agent.log</span><div class="feed" id="ragFeed"></div></div>
+          <div class="proj-body">
+            <div class="kicker">Optum · 2025</div>
+            <h3>RAG Analytics Chatbot</h3>
+            <p>Stakeholders ask in plain English; the agent retrieves context, queries Snowflake through an MCP server and returns the chart. Used by 20+ business stakeholders.</p>
+            <div class="stack"><span>RAG</span><span>MCP Server</span><span>FastAPI</span><span>Snowflake</span></div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="viz"><span class="badge">invoice_extract.v3</span>
+            <div class="doc" id="doc"><i style="width:60%"></i><i class="hl" style="width:45%"></i><i style="width:80%"></i><i class="hl" style="width:35%"></i><i style="width:70%"></i><i style="width:90%"></i><i class="hl" style="width:50%"></i><i style="width:65%"></i><i class="hl" style="width:30%"></i><i style="width:75%"></i></div>
+            <div class="fields" id="fields"></div>
+          </div>
+          <div class="proj-body">
+            <div class="kicker">Optum · 2024</div>
+            <h3>GenAI Invoice Processing</h3>
+            <p>LLM extraction with FAISS vector search pulls key fields from invoices at 98% accuracy — taking 140+ hours of manual keying off the team every single day.</p>
+            <div class="stack"><span>LLMs</span><span>FAISS</span><span>Python</span><span>SQL</span></div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="viz"><span class="badge">text2sql.chat</span>
+            <div class="sql"><div class="nl" id="sqlQ"></div><pre id="sqlOut"></pre>
+              <div class="foot"><span>latency <b id="sqlLat">—</b></span><span class="cache" id="sqlCache">cache miss</span><span>acc <b>90%</b></span></div></div>
+          </div>
+          <div class="proj-body">
+            <div class="kicker">Side project · 2025</div>
+            <h3>LLM Data Analysis Chatbot</h3>
+            <p>Text-to-SQL with few-shot prompting and self-correcting loops hits 90% on multi-table joins. Semantic caching cut latency 45% to under two seconds.</p>
+            <div class="stack"><span>LangChain</span><span>OpenAI</span><span>FAISS</span><span>Streamlit</span></div>
+          </div>
+        </article>
+
+      </div>
     </div>
   </section>
 
-  <section>
-    <div class="label"><i>04</i> / Credentials</div>
-    <h2>Certifications &amp; education</h2>
-    <ul class="list">
-      <li><span>Advanced Topics in AI (GenAI) Dojo — Optum Tech University</span><span>Feb 2026</span></li>
-      <li><span>Machine Learning (GenAI) Dojo — Optum Tech University</span><span>Dec 2025</span></li>
-      <li><span>Generative AI Dojo — Optum Tech University</span><span>Sep 2025</span></li>
-      <li><span>Semi-finalist, Optum iFactor 4.0 (500+ teams)</span><span>Innovation</span></li>
-      <li><span>B.Tech ECE, Data Science Specialization — IIIT Sri City</span><span>2019 — 2023</span></li>
-    </ul>
+  <!-- 04 System map -->
+  <section id="system" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">04</span><h2>pipeline<em>.map</em></h2></div>
+      <div class="map-wrap">
+        <div class="map-ctrl reveal">
+          <p>How the pieces connect. Pick a system to trace its path from raw data to business impact.</p>
+          <button class="trace on" data-trace="rag">RAG Analytics Chatbot<small>question → chart</small></button>
+          <button class="trace" data-trace="ri">Research Intelligence<small>3 sources → 1 provider</small></button>
+          <button class="trace" data-trace="inv">Invoice Extraction<small>PDF → structured fields</small></button>
+          <button class="trace" data-trace="call">Call Center GenAI<small>transcript → actions</small></button>
+        </div>
+        <div class="map reveal">
+          <svg viewBox="0 0 760 360" id="mapSvg" role="img" aria-label="Pipeline architecture diagram">
+            <text class="col" x="20" y="22">SOURCES</text><text class="col" x="215" y="22">PLATFORM</text><text class="col" x="405" y="22">INTELLIGENCE</text><text class="col" x="600" y="22">SERVING</text>
+            <g id="edges"></g><g id="nodes"></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Process -->
+  <section id="process" style="padding-top:20px">
+    <div class="wrap process">
+      <div class="process-left">
+        <div class="sec-head" style="margin-bottom:0"><span class="num">05</span><h2>How I <em>work</em></h2></div>
+        <p>Six steps I run on every problem — scroll to walk through them.</p>
+        <div class="prog"><i id="progBar"></i></div>
+      </div>
+      <div id="steps">
+        <div class="step"><span class="n">01 / frame</span><h3>Start from the dollar, not the dataset.</h3><p>What decision changes if this works? I size the impact first — FTE, revenue, savings — so the model has a target worth hitting.</p></div>
+        <div class="step"><span class="n">02 / audit</span><h3>Make the data honest.</h3><p>Profile, dedupe, reconcile. In healthcare most of the win is here: matching the same provider across systems before any model sees it.</p></div>
+        <div class="step"><span class="n">03 / baseline</span><h3>Beat a dumb baseline first.</h3><p>Rules, regex, a <code>LogisticRegression()</code>. If the LLM can't beat it, the LLM doesn't ship.</p></div>
+        <div class="step"><span class="n">04 / model</span><h3>Pick the smallest thing that works.</h3><p>Classical ML, retrieval, fine-tuning or an agent — chosen on accuracy, latency and cost per call, measured with real eval sets.</p></div>
+        <div class="step"><span class="n">05 / ship</span><h3>Production or it didn't happen.</h3><p>FastAPI services, Snowflake pipelines, AWS Glue jobs, CI. Monitored, versioned, owned.</p></div>
+        <div class="step"><span class="n">06 / measure</span><h3>Report the impact in money.</h3><p>Hours saved, revenue added, errors avoided. Then iterate on whatever moves that number most.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Skills -->
+  <section id="skills" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">06</span><h2>The <em>toolkit</em></h2></div>
+      <div class="skillgrid reveal">
+        <div><h4>GenAI &amp; LLMs</h4><div class="tags">
+          <span class="tag" data-used="RAG chatbot · invoice AI">RAG</span><span class="tag" data-used="Call-center automation">Agentic AI</span><span class="tag" data-used="Snowflake MCP server">MCP</span><span class="tag" data-used="Text-to-SQL chatbot">LangChain</span><span class="tag">Hugging Face</span><span class="tag">Knowledge Graphs</span></div></div>
+        <div><h4>Machine Learning</h4><div class="tags">
+          <span class="tag" data-used="NLP extraction — $600K saved">NLP</span><span class="tag" data-used="Research Intelligence">Entity Resolution</span><span class="tag">Ranking Models</span><span class="tag">Deep Learning</span><span class="tag">PyTorch</span><span class="tag">spaCy</span><span class="tag">Transformers</span></div></div>
+        <div><h4>Data &amp; Code</h4><div class="tags">
+          <span class="tag" data-used="Everything">Python</span><span class="tag">SQL</span><span class="tag">PySpark</span><span class="tag" data-used="Research Intelligence pipelines">Snowflake</span><span class="tag" data-used="RAG chatbot API">FastAPI</span><span class="tag" data-used="Semantic cache · invoice search">FAISS</span></div></div>
+        <div><h4>Cloud &amp; Delivery</h4><div class="tags">
+          <span class="tag" data-used="Claims CI pipeline (Glue)">AWS</span><span class="tag">Git</span><span class="tag">Tableau</span><span class="tag">Streamlit</span><span class="tag">Power Automate</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credentials -->
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="num">07</span><h2>Credentials</h2></div>
+      <div class="creds reveal">
+        <div class="cred"><span class="yr">Feb 2026</span><h4>Advanced Topics in AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
+        <div class="cred"><span class="yr">Dec 2025</span><h4>Machine Learning</h4><p>GenAI Dojo · Optum Tech University</p></div>
+        <div class="cred"><span class="yr">Sep 2025</span><h4>Generative AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
+        <div class="cred wide"><div><span class="yr">Innovation</span><h4>Semi-finalist, Optum iFactor 4.0</h4><p>Out of 500+ cross-functional teams</p></div><div style="text-align:right"><span class="yr">2019 — 2023</span><h4 style="font-size:22px">B.Tech ECE · Data Science</h4><p>IIIT Sri City</p></div></div>
+      </div>
+    </div>
   </section>
 
   <section id="contact" class="contact">
-    <h2>Let's build something.</h2>
-    <p>Open to collaborations, GenAI consulting and interesting data problems.</p>
-    <div class="cta">
-      <a class="btn primary" href="mailto:jsubash016@gmail.com">jsubash016@gmail.com</a>
-      <a class="btn" href="https://linkedin.com/in/jsubash" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <div class="wrap">
+      <span class="num reveal">08</span>
+      <h2 class="reveal" style="margin-top:22px">Got messy data?<br><em>Let's talk.</em></h2>
+      <p class="reveal">Open to GenAI consulting, collaborations and hard data problems in healthcare and beyond.</p>
+      <a class="mail reveal" href="mailto:jsubash016@gmail.com">jsubash016@gmail.com</a>
+      <div class="cta reveal"><a class="btn dark" href="https://linkedin.com/in/jsubash" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
   </section>
 </main>
 
-<footer>© 2026 Subash Jayakumar · Bangalore, India</footer>
+<footer><div class="wrap"><span>© 2026 Subash Jayakumar</span><span id="clock2">Bangalore, India</span></div></footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C = {ink:'#151514',accent:'#e4572e',line:'#d9d5c9',paper:'#f4f2ec',mint:'#8fd3b6',dim:'#4a4843'};
+
+/* clock */
+function tick(){
+  const t = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('clock').textContent = 'BLR ' + t + ' IST';
+  document.getElementById('clock2').textContent = 'Bangalore · ' + t.slice(0,5) + ' IST';
+}
+tick(); setInterval(tick,1000);
+
+/* ticker */
+const words = ['Retrieval-Augmented Generation','Entity Resolution','Snowflake','Agentic AI','NLP','FastAPI','MCP','FAISS','Text-to-SQL','PySpark','Healthcare AI','Model Evaluation'];
+document.getElementById('ticker').innerHTML = [...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+/* reveal + counters */
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.count').forEach(countUp);
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function countUp(el){
+  if(el.dataset.done||reduce) return; el.dataset.done=1;
+  const to=+el.dataset.to, pre=el.dataset.pre||'', suf=el.dataset.suf||''; const t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1400,1), v=to*(1-Math.pow(1-p,3));
+    el.textContent=pre+(to<10?v.toFixed(p<1?1:0):Math.round(v))+suf; if(p<1) requestAnimationFrame(f);})(t0);
+}
+
+/* canvas helper */
+function setup(cv){const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; const x=cv.getContext('2d'); x.setTransform(d,0,0,d,0,0); return {x,w:r.width,h:r.height};}
+
+/* hero: live training curve */
+(function(){
+  const cv=document.getElementById('lossCanvas'); let g=setup(cv); addEventListener('resize',()=>{g=setup(cv); draw();});
+  let ep=0, tr=[], va=[]; const N=60;
+  function step(){
+    ep++; const e=ep%N||N; if(e===1){tr=[];va=[];}
+    const base=2.2*Math.exp(-e/11)+.12;
+    tr.push(base+(Math.random()-.5)*.07);
+    va.push(base+.08+.0018*Math.max(0,e-40)*e/10+(Math.random()-.5)*.09);
+    document.getElementById('epoch').textContent='epoch '+e+'/'+N;
+    const v=va[va.length-1]; document.getElementById('mLoss').textContent=v.toFixed(3);
+    document.getElementById('mF1').textContent=(Math.min(.94,.42+.52*(1-Math.exp(-e/12)))+(Math.random()-.5)*.01).toFixed(3);
+    document.getElementById('mLat').textContent=Math.round(180+60*Math.random())+'ms';
+    draw();
+  }
+  function draw(){
+    const {x,w,h}=g; x.clearRect(0,0,w,h); const p=18;
+    x.strokeStyle=C.line; x.lineWidth=1;
+    for(let i=0;i<=4;i++){const y=p+(h-2*p)*i/4; x.beginPath(); x.moveTo(p,y); x.lineTo(w-p,y); x.setLineDash([3,4]); x.stroke();} x.setLineDash([]);
+    const sx=i=>p+(w-2*p)*i/(N-1), sy=v=>h-p-(h-2*p)*Math.min(v,2.4)/2.4;
+    [[tr,C.ink],[va,C.accent]].forEach(([a,c])=>{x.strokeStyle=c; x.lineWidth=2; x.beginPath(); a.forEach((v,i)=>i?x.lineTo(sx(i),sy(v)):x.moveTo(sx(i),sy(v))); x.stroke();
+      if(a.length){const i=a.length-1; x.fillStyle=c; x.beginPath(); x.arc(sx(i),sy(a[i]),4,0,7); x.fill();}});
+    // best checkpoint marker
+    if(va.length>5){let bi=0; va.forEach((v,i)=>{if(v<va[bi]) bi=i}); x.strokeStyle=C.accent; x.globalAlpha=.4; x.beginPath(); x.moveTo(sx(bi),p); x.lineTo(sx(bi),h-p); x.stroke(); x.globalAlpha=1;
+      x.fillStyle=C.accent; x.font='10px JetBrains Mono'; x.fillText('best ckpt',Math.min(sx(bi)+5,w-70),p+10);}
+  }
+  if(reduce){for(let i=0;i<45;i++)step();} else setInterval(step,170);
+})();
+
+/* entity resolution canvas */
+(function(){
+  const cv=document.getElementById('erCanvas'); let g=setup(cv); addEventListener('resize',()=>g=setup(cv));
+  const srcCol=['#f2a37f','#8fd3b6','#b9b4f0']; const labels=['CRM','Provider DB','Directory'];
+  let pts=[], t=0;
+  function reset(){pts=[]; for(let c=0;c<5;c++) for(let s=0;s<3;s++) pts.push({c,s,x:Math.random(),y:.2+Math.random()*.75,tx:0,ty:0});}
+  reset();
+  function frame(){
+    const {x,w,h}=g; x.clearRect(0,0,w,h); t++;
+    const phase=(t%420)/420; const merge=Math.min(1,Math.max(0,(phase-.25)/.35));
+    pts.forEach(p=>{const cx=(.12+p.c*.19), cy=.58; const ox=p.x, oy=p.y;
+      p.px=ox+(cx-ox)*merge; p.py=oy+(cy-oy)*merge;});
+    // links when merging
+    if(merge>0){x.strokeStyle='rgba(241,239,232,'+(.25*merge)+')'; x.lineWidth=1;
+      for(let c=0;c<5;c++){const g2=pts.filter(p=>p.c===c); for(let i=0;i<3;i++) for(let j=i+1;j<3;j++){x.beginPath(); x.moveTo(g2[i].px*w,g2[i].py*h); x.lineTo(g2[j].px*w,g2[j].py*h); x.stroke();}}}
+    pts.forEach(p=>{x.fillStyle=srcCol[p.s]; x.beginPath(); x.arc(p.px*w+(p.s-1)*6*merge,p.py*h,5,0,7); x.fill();});
+    if(merge>=1){x.strokeStyle=C.accent; x.lineWidth=1.5; for(let c=0;c<5;c++){x.beginPath(); x.arc((.12+c*.19)*w,.58*h,18,0,7); x.stroke();}
+      x.fillStyle='#f1efe8'; x.font='11px JetBrains Mono'; x.fillText('15 records → 5 providers · source traced',14,h-14);}
+    labels.forEach((l,i)=>{x.fillStyle=srcCol[i]; x.beginPath(); x.arc(w-110,20+i*16,4,0,7); x.fill(); x.fillStyle='#a8a59c'; x.font='10px JetBrains Mono'; x.fillText(l,w-100,24+i*16);});
+    if(phase>.97&&t%420===419) reset();
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  if(reduce){t=300;} frame();
+})();
+
+/* RAG feed */
+(function(){
+  const el=document.getElementById('ragFeed');
+  const runs=[
+    [['q','> "claims denied by region, last quarter?"'],['d','  embed query · 768d'],['s','  retrieve k=5 · schema docs (0.91)'],['d','  mcp.snowflake → generate SQL'],['s','  ✓ 4 rows · 212ms'],['w','  render → bar chart'],['s','  ✓ answered in 1.9s']],
+    [['q','> "top 10 providers by outreach attempts"'],['d','  embed query · 768d'],['s','  retrieve k=5 · metric defs (0.88)'],['d','  mcp.snowflake → generate SQL'],['s','  ✓ 10 rows · 180ms'],['w','  render → ranked table'],['s','  ✓ answered in 1.6s']],
+    [['q','> "trend of invoice volume by month"'],['d','  embed query · 768d'],['s','  retrieve k=5 · table lineage (0.93)'],['d','  mcp.snowflake → generate SQL'],['s','  ✓ 12 rows · 240ms'],['w','  render → line chart'],['s','  ✓ answered in 2.1s']]
+  ];
+  let r=0,i=0;
+  function next(){
+    const run=runs[r]; if(i<run.length){const d=document.createElement('div'); d.className=run[i][0]; d.textContent=run[i][1]; el.appendChild(d); while(el.children.length>9) el.removeChild(el.firstChild); i++; setTimeout(next,reduce?0:650);}
+    else{r=(r+1)%runs.length; i=0; const sp=document.createElement('div'); sp.className='d'; sp.innerHTML='&nbsp;'; el.appendChild(sp); setTimeout(next,reduce?0:1600);}
+  }
+  if(reduce){runs[0].forEach(([c,t])=>{const d=document.createElement('div');d.className=c;d.textContent=t;el.appendChild(d);});} else next();
+})();
+
+/* invoice extraction */
+(function(){
+  const f=[['invoice_no','INV-20931',.99],['vendor','Medline Inc.',.98],['amount','$14,280.00',.97],['due_date','2026-01-15',.99]];
+  const box=document.getElementById('fields'), hls=[...document.querySelectorAll('#doc .hl')];
+  box.innerHTML=f.map(([k])=>`<div class="field"><small><span>${k}</span><span class="v">—</span></small><div class="bar"><i></i></div></div>`).join('');
+  const rows=[...box.children];
+  function run(){
+    rows.forEach(r=>{r.querySelector('i').style.width='0';r.querySelector('.v').textContent='—'}); hls.forEach(h=>h.classList.remove('on'));
+    f.forEach(([k,v,c],i)=>setTimeout(()=>{hls[i].classList.add('on'); rows[i].querySelector('.v').textContent=v+' · '+c.toFixed(2); rows[i].querySelector('i').style.width=(c*100)+'%';},reduce?0:600+i*700));
+  }
+  run(); if(!reduce) setInterval(run,5200);
+})();
+
+/* text-to-sql */
+(function(){
+  const qs=[
+    {q:'Which clients had the most claims last month?',s:'SELECT client, COUNT(*) AS claims\nFROM claims\nWHERE month = DATEADD(month,-1,CURRENT_DATE)\nGROUP BY client ORDER BY claims DESC LIMIT 5;',l:'1.8s',hit:false},
+    {q:'Top clients by claims, previous month?',s:'-- semantic cache hit (sim 0.96)\nSELECT client, COUNT(*) AS claims\nFROM claims ... LIMIT 5;',l:'0.4s',hit:true},
+    {q:'Average invoice amount per vendor in 2025?',s:'SELECT v.name, AVG(i.amount) AS avg_amt\nFROM invoices i JOIN vendors v ON i.vendor_id = v.id\nWHERE YEAR(i.date) = 2025\nGROUP BY v.name;',l:'1.9s',hit:false}
+  ];
+  const Q=document.getElementById('sqlQ'),O=document.getElementById('sqlOut'),L=document.getElementById('sqlLat'),K=document.getElementById('sqlCache');
+  const kw=/\b(SELECT|FROM|WHERE|GROUP BY|ORDER BY|JOIN|ON|LIMIT|AS|DESC|COUNT|AVG|YEAR|DATEADD)\b/g;
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  let n=0;
+  function run(){
+    const it=qs[n++%qs.length]; Q.textContent='“'+it.q+'”'; O.textContent=''; L.textContent='…'; K.textContent='thinking'; K.className='cache';
+    if(reduce){O.innerHTML=esc(it.s).replace(kw,'<span class="k">$1</span>'); L.textContent=it.l; K.textContent=it.hit?'cache hit':'cache miss'; if(it.hit)K.classList.add('hit'); return;}
+    let i=0; const iv=setInterval(()=>{i+=it.hit?4:2; O.innerHTML=esc(it.s.slice(0,i)).replace(kw,'<span class="k">$1</span>');
+      if(i>=it.s.length){clearInterval(iv); L.textContent=it.l; K.textContent=it.hit?'cache hit':'cache miss'; if(it.hit)K.classList.add('hit'); setTimeout(run,2600);}},28);
+  }
+  run();
+})();
+
+/* pipeline map */
+(function(){
+  const N={
+    crm:[20,40,'Salesforce CRM','source'], prov:[20,105,'Provider DB','source'], claims:[20,170,'Claims & Invoices','pdf · tables'], calls:[20,235,'Call Transcripts','audio → text'], docs:[20,300,'Schema & Metric Docs','text'],
+    snow:[215,95,'Snowflake','warehouse'], glue:[215,215,'AWS Glue / PySpark','etl · ci'],
+    er:[405,40,'Entity Matching','match · trace'], vec:[405,125,'FAISS Vector Index','embeddings'], llm:[405,210,'LLM Extraction','prompts · evals'], agent:[405,295,'GenAI Agent','pre/post call'],
+    api:[600,70,'FastAPI + MCP','serving'], search:[600,155,'Provider Search','outreach teams'], out:[600,240,'Business Impact','$ · hours · FTE']
+  };
+  const E=[['crm','snow'],['prov','snow'],['claims','glue'],['calls','glue'],['docs','vec'],['snow','er'],['snow','vec'],['glue','llm'],['glue','agent'],['vec','llm'],['vec','api'],['snow','api'],['er','search'],['api','out'],['llm','out'],['agent','out'],['search','out']];
+  const T={
+    rag:['docs','vec','snow','api','out'],
+    ri:['crm','prov','snow','er','search','out'],
+    inv:['claims','glue','llm','vec','out'],
+    call:['calls','glue','agent','out']
+  };
+  const W=140,H=44, ns=document.getElementById('nodes'), es=document.getElementById('edges');
+  for(const [k,[x,y,t,s]] of Object.entries(N)) ns.insertAdjacentHTML('beforeend',`<g class="node" id="n-${k}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="9"/><text x="${x+12}" y="${y+19}">${t}</text><text class="sub" x="${x+12}" y="${y+34}">${s}</text></g>`);
+  E.forEach(([a,b])=>{const [x1,y1]=N[a],[x2,y2]=N[b]; const sx=x1+W, sy=y1+H/2, ex=x2, ey=y2+H/2, m=(sx+ex)/2;
+    es.insertAdjacentHTML('beforeend',`<path id="e-${a}-${b}" d="M${sx} ${sy} C${m} ${sy} ${m} ${ey} ${ex} ${ey}"/>`);});
+  function show(k){
+    const path=T[k]; document.querySelectorAll('.map .node').forEach(n=>n.classList.toggle('on',path.includes(n.id.slice(2))));
+    E.forEach(([a,b])=>{const ia=path.indexOf(a), ib=path.indexOf(b); document.getElementById(`e-${a}-${b}`).classList.toggle('on',ia>-1&&ib>-1&&ib>ia);});
+    document.querySelectorAll('.trace').forEach(b=>b.classList.toggle('on',b.dataset.trace===k));
+  }
+  document.querySelectorAll('.trace').forEach(b=>{b.addEventListener('click',()=>{show(b.dataset.trace); auto=false;}); b.addEventListener('mouseenter',()=>{show(b.dataset.trace); auto=false;});});
+  let auto=true, keys=Object.keys(T), ki=0; show('rag');
+  if(!reduce) setInterval(()=>{if(auto){ki=(ki+1)%keys.length; show(keys[ki]);}},3200);
+})();
+
+/* scroll-driven process */
+(function(){
+  const steps=[...document.querySelectorAll('.step')], bar=document.getElementById('progBar');
+  function upd(){
+    const mid=innerHeight*.5; let a=0;
+    steps.forEach((s,i)=>{const r=s.getBoundingClientRect(); if(r.top<mid) a=i;});
+    steps.forEach((s,i)=>s.classList.toggle('active',i===a));
+    bar.style.width=((a+1)/steps.length*100)+'%';
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
 </body>
 </html>
