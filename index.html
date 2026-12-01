@@ -244,9 +244,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .tag[data-used]:hover::after{left:0;transform:none}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal,.split > span,.pop,.sec-head h2,.proj .viz{opacity:1!important;transform:none!important;clip-path:none!important}
-  #intro,.cursor,.trail,#parts,.blob{display:none!important}
+  #intro,.cursor,.trail{display:none!important}
+  .glitch,.glitch::before,.glitch::after,.kpi.impact .front{animation:none!important}
 }
 
 /* ===== motion layer ===== */
@@ -609,7 +608,8 @@ em.drawn path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round
 <footer><div class="wrap"><span>© 2026 Subash Jayakumar</span><span id="clock2">Bangalore, India</span></div></footer>
 
 <script>
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false; // keep animations on for everyone; only the intense ones respect calm mode
 const C = {ink:'#151514',accent:'#e4572e',line:'#d9d5c9',paper:'#f4f2ec',mint:'#8fd3b6',dim:'#4a4843'};
 
 /* clock */
@@ -791,7 +791,7 @@ const fine = matchMedia('(pointer:fine)').matches;
 /* 1 zoom through intro (once per session) */
 (function(){
   let seen=false; try{seen=sessionStorage.getItem('sj_intro')}catch(e){}
-  if(reduce||seen) return;
+  if(calm||seen) return;
   try{sessionStorage.setItem('sj_intro','1')}catch(e){}
   const d=document.createElement('div'); d.id='intro'; d.className='out'; d.innerHTML='<span>S</span>';
   document.body.appendChild(d); setTimeout(()=>d.remove(),1800);
@@ -843,7 +843,7 @@ const fine = matchMedia('(pointer:fine)').matches;
 
 /* 9 parallax */
 (function(){
-  if(reduce) return;
+  if(calm) return;
   const panel=document.querySelector('.panel'), bg=document.getElementById('heroBg');
   let ticking=false;
   addEventListener('scroll',()=>{if(ticking)return; ticking=true; requestAnimationFrame(()=>{const y=scrollY;
@@ -907,7 +907,7 @@ document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('c
 
 /* 14 motion trail cursor */
 (function(){
-  if(reduce||!fine) return;
+  if(calm||!fine) return;
   const dot=document.createElement('div'); dot.className='cursor'; document.body.appendChild(dot);
   const T=Array.from({length:8},(_,i)=>{const t=document.createElement('div'); t.className='trail'; const s=8-i*.7; t.style.cssText=`width:${s}px;height:${s}px;margin:${-s/2}px 0 0 ${-s/2}px;opacity:${.35-i*.04}`; document.body.appendChild(t); return {el:t,x:0,y:0};});
   let mx=-100,my=-100;
