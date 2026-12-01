@@ -47,7 +47,7 @@ nav ul a:hover{color:var(--accent)}
 .eyebrow b{background:var(--ink);color:var(--paper);padding:4px 9px;border-radius:4px;font-weight:500}
 h1{font-family:var(--serif);font-weight:400;font-variation-settings:'opsz' 60;font-size:clamp(38px,5vw,68px);line-height:1.06;letter-spacing:-.02em}
 h1 .l2{display:block;font-style:italic;color:var(--accent)}
-.split span{display:block;opacity:0;transform:translateY(40%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.split > span{display:block;opacity:0;transform:translateY(40%);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 .lede{max-width:540px;font-size:18px;color:var(--ink2);margin-top:28px}
 .lede strong{color:var(--ink);font-weight:600}
@@ -245,8 +245,108 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal,.split span{opacity:1;transform:none}
+  .reveal,.split > span,.pop,.sec-head h2,.proj .viz{opacity:1!important;transform:none!important;clip-path:none!important}
+  #intro,.cursor,.trail,#parts,.blob{display:none!important}
 }
+
+/* ===== motion layer ===== */
+main{position:relative}
+.eyebrow b{display:inline-flex;align-items:center;gap:2px;min-width:118px}
+.caret{display:inline-block;width:7px;height:12px;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* 1 zoom through */
+#intro{position:fixed;inset:0;z-index:999;background:var(--ink);display:grid;place-items:center;overflow:hidden}
+#intro span{font-family:var(--serif);font-style:italic;font-size:160px;color:var(--paper);line-height:1;animation:zoomThrough 1.15s cubic-bezier(.7,0,.2,1) .35s forwards}
+#intro.out{animation:introFade .35s 1.25s forwards}
+@keyframes zoomThrough{60%{opacity:1}100%{transform:scale(60);opacity:0}}
+@keyframes introFade{to{opacity:0;visibility:hidden}}
+/* 16 liquid motion + 5 particles */
+#heroBg{position:absolute;left:0;right:0;top:0;height:760px;overflow:hidden;pointer-events:none;z-index:0}
+#parts{position:absolute;inset:0;width:100%;height:100%}
+.blob{position:absolute;filter:blur(50px);opacity:.38;animation:liquid 16s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;right:6%;top:90px;background:var(--accent-soft)}
+.b2{width:340px;height:340px;right:28%;top:300px;background:var(--teal-soft);animation-duration:21s;animation-direction:alternate-reverse}
+@keyframes liquid{0%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%;transform:translate(0,0) rotate(0)}50%{border-radius:63% 37% 38% 62%/58% 62% 38% 42%;transform:translate(-40px,30px) rotate(40deg)}100%{border-radius:37% 63% 52% 48%/36% 51% 49% 64%;transform:translate(30px,-20px) rotate(-20deg)}}
+.panel{transition:none!important;will-change:transform}
+/* 7 kinetic type */
+#kinetic .w{display:inline-block;white-space:nowrap}
+#kinetic .c{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .35s;transition-delay:calc(var(--d)*22ms)}
+#kinetic.out .c{transform:translateY(-.6em) rotate(-8deg);opacity:0}
+#kinetic.pre .c{transform:translateY(.7em) rotate(8deg);opacity:0;transition:none}
+/* 12 shape transition nav indicator */
+nav ul{position:relative}
+nav ul a.active{color:var(--ink)}
+.ind{position:absolute;bottom:-8px;height:3px;border-radius:3px;background:var(--accent);left:0;width:0;transition:left .45s cubic-bezier(.34,1.56,.64,1),width .45s cubic-bezier(.34,1.56,.64,1),border-radius .45s;pointer-events:none}
+.ind.moving{border-radius:0 6px 6px 0;height:4px}
+/* 8 shape morph (logo + process) */
+.logo i{transition:border-radius .5s cubic-bezier(.34,1.56,.64,1),transform .5s cubic-bezier(.34,1.56,.64,1),background .3s}
+.logo:hover i{border-radius:50%;transform:rotate(-180deg) scale(1.08);background:var(--accent)}
+.morph-wrap{margin-top:34px;display:flex;align-items:center;gap:18px}
+.morph{width:84px;height:84px;background:var(--accent);transition:clip-path .7s cubic-bezier(.34,1.56,.64,1),background .5s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+#morphLbl{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+/* 2 + 18 pop-in with overshoot */
+.pop{opacity:0;transform:scale(.82) translateY(14px);transition:opacity .45s,transform .7s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i,0)*70ms)}
+.in .pop,.pop.in{opacity:1;transform:none}
+/* 15 flip */
+.kpi{background:none;border:none;padding:0;perspective:900px;cursor:pointer;outline:none}
+.kpi:hover{transform:none}
+.kpi-in{position:relative;min-height:150px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.kpi:hover .kpi-in,.kpi:focus .kpi-in,.kpi.flipped .kpi-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:22px}
+.front{background:var(--card);border:1px solid var(--line)}
+.back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between}
+.back small{font-family:var(--mono);font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.back p{font-size:14px;line-height:1.45;color:#d9d6cd}
+.flip-hint{position:absolute;top:14px;right:16px;font-style:normal;color:var(--ink3);font-size:14px}
+/* 20 impact shake */
+.kpi.impact .front{animation:impact .45s cubic-bezier(.36,.07,.19,.97)}
+@keyframes impact{10%,90%{transform:translate(-1px,0)}20%,80%{transform:translate(3px,1px)}30%,50%,70%{transform:translate(-5px,-1px) rotate(-1deg)}40%,60%{transform:translate(5px,1px) rotate(1deg)}}
+/* 6 mask transition */
+.sec-head h2{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1) .1s}
+.sec-head.in h2,.process-left .sec-head h2{clip-path:inset(0 0 -20% 0)}
+.proj .viz{clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.18,1) .15s}
+.proj.in .viz{clip-path:inset(0)}
+/* 17 line draw */
+em.drawn{position:relative;white-space:nowrap}
+em.drawn svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.28em;overflow:visible}
+em.drawn path{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1) .9s;vector-effect:non-scaling-stroke}
+.in em.drawn path{stroke-dashoffset:0}
+/* 3 liquid transition (ghost buttons) */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn.ghost:hover{background:transparent;color:var(--paper)}
+.btn.ghost::before{content:"";position:absolute;left:50%;top:110%;width:240%;aspect-ratio:1;background:var(--ink);border-radius:41%;transform:translateX(-50%);z-index:-1;transition:top .7s cubic-bezier(.2,.7,.2,1);animation:wave 5s linear infinite}
+.btn.ghost:hover::before{top:-90%}
+@keyframes wave{to{transform:translateX(-50%) rotate(360deg)}}
+/* 19 light sweep */
+.btn.dark::after,.proj::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);pointer-events:none}
+.btn.dark::after{animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,65%{left:-70%}100%{left:140%}}
+.proj{position:relative}
+.proj::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);z-index:3}
+.proj:hover::after{animation:sweep1 .9s ease-out}
+@keyframes sweep1{from{left:-70%}to{left:140%}}
+/* 10 glitch */
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0}
+.glitch::before{color:var(--accent);animation:gl1 3.2s infinite steps(1)}
+.glitch::after{color:var(--teal);animation:gl2 3.2s infinite steps(1)}
+.glitch{animation:gl0 3.2s infinite steps(1)}
+@keyframes gl0{0%,86%,100%{transform:none}88%{transform:skewX(8deg)}92%{transform:skewX(-6deg) translateX(2px)}}
+@keyframes gl1{0%,85%,100%{opacity:0}86%{opacity:.9;transform:translate(-4px,-2px);clip-path:inset(10% 0 55% 0)}90%{opacity:.9;transform:translate(3px,1px);clip-path:inset(60% 0 8% 0)}94%{opacity:0}}
+@keyframes gl2{0%,86%,100%{opacity:0}87%{opacity:.85;transform:translate(4px,2px);clip-path:inset(40% 0 30% 0)}91%{opacity:.85;transform:translate(-3px,-1px);clip-path:inset(5% 0 70% 0)}95%{opacity:0}}
+/* 11 burst */
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:998;animation:burst .75s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;padding:10px 16px;border-radius:999px;opacity:0;transition:all .4s cubic-bezier(.34,1.56,.64,1);z-index:998}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* 14 motion trail cursor */
+@media (pointer:fine){
+  .cursor{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:997;transition:width .25s,height .25s,margin .25s,opacity .25s}
+  .cursor.big{width:44px;height:44px;margin:-22px 0 0 -22px;opacity:.18}
+  .trail{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:996;background:var(--accent)}
+}
+@media (pointer:coarse){.cursor,.trail{display:none}}
+@media (max-width:900px){#heroBg{height:1100px}.b1{right:-30%}.b2{right:10%;top:520px}.morph{width:60px;height:60px}}
 </style>
 </head>
 <body>
@@ -261,16 +361,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <li><a href="#system">System</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li class="ind" aria-hidden="true"></li>
     </ul>
     <div class="clock" id="clock">BLR --:-- IST</div>
   </div>
 </nav>
 
 <main id="top">
+  <div id="heroBg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><canvas id="parts"></canvas></div>
   <div class="wrap hero">
     <div>
-      <div class="eyebrow"><b>Data Scientist</b> Optum · Healthcare AI</div>
-      <h1 class="split"><span>Models that leave the notebook</span><span class="l2" style="animation-delay:.25s">and earn their keep.</span></h1>
+      <div class="eyebrow"><b><span id="role">Data Scientist</span><i class="caret"></i></b> Optum · Healthcare AI</div>
+      <h1 class="split"><span>Models that leave the notebook</span><span class="l2" id="kinetic" style="animation-delay:.25s">and earn their keep.</span></h1>
       <p class="lede">I'm Subash. I build <strong>GenAI, RAG and ML systems</strong> on messy healthcare data: provider records, claims, invoices and call transcripts. The goal is always the same: <strong>a number on the P&amp;L</strong>, not a slide.</p>
       <div class="cta">
         <a class="btn dark" href="#work">See the work ↓</a>
@@ -297,7 +399,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <!-- 01 About -->
   <section id="about">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="num">01</span><h2>Statistics, <em>shipped.</em></h2></div>
+      <div class="sec-head reveal"><span class="num">01</span><h2>Statistics, <em class="drawn">shipped.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 14 C 40 4, 80 18, 120 9 S 180 6, 197 12"/></svg></em></h2></div>
       <div class="about">
         <div class="reveal">
           <p>Four years at <strong>Optum</strong>, from intern to Data Scientist. I sit where <em>data science meets engineering</em>: framing the business problem, wrangling the data, picking the right model, then owning it all the way to production.</p>
@@ -305,10 +407,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p>Based in <strong>Bangalore</strong>. Graduate of all three tracks of Optum's GenAI Dojo.</p>
         </div>
         <div class="kpis reveal">
-          <div class="kpi"><b class="count" data-to="2" data-pre="$" data-suf="M+">$2M+</b><span>projected annual savings, GenAI call center</span></div>
-          <div class="kpi"><b class="count" data-to="1" data-pre="$" data-suf="M">$1M</b><span>incremental revenue, Salesforce automation</span></div>
-          <div class="kpi"><b class="count" data-to="98" data-suf="%">98%</b><span>field accuracy, GenAI invoice processing</span></div>
-          <div class="kpi"><b class="count" data-to="140" data-suf="+">140+</b><span>manual hours saved every day</span></div>
+          <div class="kpi pop" style="--i:0" tabindex="0"><div class="kpi-in"><div class="face front"><b class="count" data-to="2" data-pre="$" data-suf="M+">$2M+</b><span>projected annual savings, GenAI call center</span><em class="flip-hint">↻</em></div><div class="face back"><small>the story</small><p>GenAI system automating pre- and post-call workflows for the call center.</p></div></div></div>
+          <div class="kpi pop" style="--i:1" tabindex="0"><div class="kpi-in"><div class="face front"><b class="count" data-to="1" data-pre="$" data-suf="M">$1M</b><span>incremental revenue, Salesforce automation</span><em class="flip-hint">↻</em></div><div class="face back"><small>the story</small><p>Automated net-new code detection in Salesforce, feeding real-time insights and reporting.</p></div></div></div>
+          <div class="kpi pop" style="--i:2" tabindex="0"><div class="kpi-in"><div class="face front"><b class="count" data-to="98" data-pre="" data-suf="%">98%</b><span>field accuracy, GenAI invoice processing</span><em class="flip-hint">↻</em></div><div class="face back"><small>the story</small><p>LLM + FAISS invoice extraction app, deployed end to end.</p></div></div></div>
+          <div class="kpi pop" style="--i:3" tabindex="0"><div class="kpi-in"><div class="face front"><b class="count" data-to="140" data-pre="" data-suf="+">140+</b><span>manual hours saved every day</span><em class="flip-hint">↻</em></div><div class="face back"><small>the story</small><p>Manual invoice keying taken off the team, every single day.</p></div></div></div>
         </div>
       </div>
     </div>
@@ -450,6 +552,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="sec-head" style="margin-bottom:0"><span class="num">05</span><h2>How I <em>work</em></h2></div>
         <p>Six steps I run on every problem. Scroll to walk through them.</p>
         <div class="prog"><i id="progBar"></i></div>
+        <div class="morph-wrap"><div class="morph" id="morph"></div><span id="morphLbl">frame</span></div>
       </div>
       <div id="steps">
         <div class="step"><span class="n">01 / frame</span><h3>Start from the dollar, not the dataset.</h3><p>What decision changes if this works? I size the impact first (FTE, revenue, savings) so the model has a target worth hitting.</p></div>
@@ -468,13 +571,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="sec-head reveal"><span class="num">06</span><h2>The <em>toolkit</em></h2></div>
       <div class="skillgrid reveal">
         <div><h4>GenAI &amp; LLMs</h4><div class="tags">
-          <span class="tag" data-used="RAG chatbot · invoice AI">RAG</span><span class="tag" data-used="Call-center automation">Agentic AI</span><span class="tag" data-used="Snowflake MCP server">MCP</span><span class="tag" data-used="Text-to-SQL chatbot">LangChain</span><span class="tag">Hugging Face</span><span class="tag">Knowledge Graphs</span></div></div>
+          <span class="tag pop" data-used="RAG chatbot · invoice AI">RAG</span><span class="tag pop" data-used="Call-center automation">Agentic AI</span><span class="tag pop" data-used="Snowflake MCP server">MCP</span><span class="tag pop" data-used="Text-to-SQL chatbot">LangChain</span><span class="tag pop">Hugging Face</span><span class="tag pop">Knowledge Graphs</span></div></div>
         <div><h4>Machine Learning</h4><div class="tags">
-          <span class="tag" data-used="NLP extraction, $600K saved">NLP</span><span class="tag" data-used="Research Intelligence">Entity Resolution</span><span class="tag">Ranking Models</span><span class="tag">Deep Learning</span><span class="tag">PyTorch</span><span class="tag">spaCy</span><span class="tag">Transformers</span></div></div>
+          <span class="tag pop" data-used="NLP extraction, $600K saved">NLP</span><span class="tag pop" data-used="Research Intelligence">Entity Resolution</span><span class="tag pop">Ranking Models</span><span class="tag pop">Deep Learning</span><span class="tag pop">PyTorch</span><span class="tag pop">spaCy</span><span class="tag pop">Transformers</span></div></div>
         <div><h4>Data &amp; Code</h4><div class="tags">
-          <span class="tag" data-used="Everything">Python</span><span class="tag">SQL</span><span class="tag">PySpark</span><span class="tag" data-used="Research Intelligence pipelines">Snowflake</span><span class="tag" data-used="RAG chatbot API">FastAPI</span><span class="tag" data-used="Semantic cache · invoice search">FAISS</span></div></div>
+          <span class="tag pop" data-used="Everything">Python</span><span class="tag pop">SQL</span><span class="tag pop">PySpark</span><span class="tag pop" data-used="Research Intelligence pipelines">Snowflake</span><span class="tag pop" data-used="RAG chatbot API">FastAPI</span><span class="tag pop" data-used="Semantic cache · invoice search">FAISS</span></div></div>
         <div><h4>Cloud &amp; Delivery</h4><div class="tags">
-          <span class="tag" data-used="Claims CI pipeline (Glue)">AWS</span><span class="tag">Git</span><span class="tag">Tableau</span><span class="tag">Streamlit</span><span class="tag">Power Automate</span></div></div>
+          <span class="tag pop" data-used="Claims CI pipeline (Glue)">AWS</span><span class="tag pop">Git</span><span class="tag pop">Tableau</span><span class="tag pop">Streamlit</span><span class="tag pop">Power Automate</span></div></div>
       </div>
     </div>
   </section>
@@ -483,11 +586,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section style="padding-top:20px">
     <div class="wrap">
       <div class="sec-head reveal"><span class="num">07</span><h2>Credentials</h2></div>
-      <div class="creds reveal">
-        <div class="cred"><span class="yr">Feb 2026</span><h4>Advanced Topics in AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
-        <div class="cred"><span class="yr">Dec 2025</span><h4>Machine Learning</h4><p>GenAI Dojo · Optum Tech University</p></div>
-        <div class="cred"><span class="yr">Sep 2025</span><h4>Generative AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
-        <div class="cred wide"><div><span class="yr">Innovation</span><h4>Semi-finalist, Optum iFactor 4.0</h4><p>Out of 500+ cross-functional teams</p></div><div style="text-align:right"><span class="yr">2019 - 2023</span><h4 style="font-size:22px">B.Tech ECE · Data Science</h4><p>IIIT Sri City</p></div></div>
+      <div class="cred pops reveal">
+        <div class="cred pop"><span class="yr">Feb 2026</span><h4>Advanced Topics in AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
+        <div class="cred pop"><span class="yr">Dec 2025</span><h4>Machine Learning</h4><p>GenAI Dojo · Optum Tech University</p></div>
+        <div class="cred pop"><span class="yr">Sep 2025</span><h4>Generative AI</h4><p>GenAI Dojo · Optum Tech University</p></div>
+        <div class="cred pop wide"><div><span class="yr">Innovation</span><h4>Semi-finalist, Optum iFactor 4.0</h4><p>Out of 500+ cross-functional teams</p></div><div style="text-align:right"><span class="yr">2019 - 2023</span><h4 style="font-size:22px">B.Tech ECE · Data Science</h4><p>IIIT Sri City</p></div></div>
       </div>
     </div>
   </section>
@@ -495,7 +598,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <section id="contact" class="contact">
     <div class="wrap">
       <span class="num reveal">08</span>
-      <h2 class="reveal" style="margin-top:22px">Got messy data?<br><em>Let's talk.</em></h2>
+      <h2 class="reveal" style="margin-top:22px">Got <span class="glitch" data-text="messy">messy</span> data?<br><em class="drawn">Let's talk.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path pathLength="1" d="M3 12 C 50 4, 90 18, 140 8 S 185 10, 197 6"/></svg></em></h2>
       <p class="reveal">Open to GenAI consulting, collaborations and hard data problems in healthcare and beyond.</p>
       <a class="mail reveal" href="mailto:jsubash016@gmail.com">jsubash016@gmail.com</a>
       <div class="cta reveal"><a class="btn dark" href="https://linkedin.com/in/jsubash" target="_blank" rel="noopener">LinkedIn ↗</a></div>
@@ -533,7 +636,7 @@ function countUp(el){
   if(el.dataset.done||reduce) return; el.dataset.done=1;
   const to=+el.dataset.to, pre=el.dataset.pre||'', suf=el.dataset.suf||''; const t0=performance.now();
   (function f(t){const p=Math.min((t-t0)/1400,1), v=to*(1-Math.pow(1-p,3));
-    el.textContent=pre+(to<10?v.toFixed(p<1?1:0):Math.round(v))+suf; if(p<1) requestAnimationFrame(f);})(t0);
+    el.textContent=pre+(to<10?v.toFixed(p<1?1:0):Math.round(v))+suf; if(p<1) requestAnimationFrame(f); else {const k=el.closest('.kpi'); if(k){k.classList.add('impact'); setTimeout(()=>k.classList.remove('impact'),500);}}})(t0);
 }
 
 /* canvas helper */
@@ -681,6 +784,136 @@ function setup(cv){const r=cv.getBoundingClientRect(), d=devicePixelRatio||1; cv
     bar.style.width=((a+1)/steps.length*100)+'%';
   }
   addEventListener('scroll',upd,{passive:true}); upd();
+})();
+/* ===== motion layer ===== */
+const fine = matchMedia('(pointer:fine)').matches;
+
+/* 1 zoom through intro (once per session) */
+(function(){
+  let seen=false; try{seen=sessionStorage.getItem('sj_intro')}catch(e){}
+  if(reduce||seen) return;
+  try{sessionStorage.setItem('sj_intro','1')}catch(e){}
+  const d=document.createElement('div'); d.id='intro'; d.className='out'; d.innerHTML='<span>S</span>';
+  document.body.appendChild(d); setTimeout(()=>d.remove(),1800);
+})();
+
+/* 13 typewriter role */
+(function(){
+  if(reduce) return;
+  const el=document.getElementById('role'), roles=['Data Scientist','GenAI Builder','Data Storyteller'];
+  let r=0,i=roles[0].length,del=true;
+  setTimeout(function tw(){
+    const w=roles[r];
+    if(del){i--; el.textContent=w.slice(0,i); if(i===0){del=false; r=(r+1)%roles.length;} setTimeout(tw,45);}
+    else{const n=roles[r]; i++; el.textContent=n.slice(0,i); if(i===n.length){del=true; setTimeout(tw,2600);} else setTimeout(tw,85);}
+  },3200);
+})();
+
+/* 7 kinetic typography */
+(function(){
+  const el=document.getElementById('kinetic'), phrases=['and earn their keep.','and pay for themselves.','and run in production.'];
+  function build(t){let k=0; el.innerHTML=t.split(' ').map(w=>'<span class="w">'+[...w].map(c=>`<span class="c" style="--d:${k++}">${c}</span>`).join('')+'</span>').join(' ');}
+  build(phrases[0]); if(reduce) return;
+  let n=0;
+  setInterval(()=>{
+    el.classList.add('out');
+    setTimeout(()=>{n=(n+1)%phrases.length; el.classList.remove('out'); el.classList.add('pre'); build(phrases[n]);
+      requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('pre')));},650);
+  },4200);
+})();
+
+/* 5 particles (data constellation) */
+(function(){
+  if(reduce) return;
+  const cv=document.getElementById('parts'); let g=setup(cv); addEventListener('resize',()=>g=setup(cv));
+  const P=Array.from({length:innerWidth<700?34:70},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.0006,vy:(Math.random()-.5)*.0006,r:Math.random()*1.6+.8}));
+  let mx=-999,my=-999;
+  addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top;});
+  (function f(){
+    const {x,w,h}=g; x.clearRect(0,0,w,h);
+    P.forEach(p=>{p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>1)p.vx*=-1; if(p.y<0||p.y>1)p.vy*=-1;});
+    for(let i=0;i<P.length;i++){const a=P[i], ax=a.x*w, ay=a.y*h;
+      for(let j=i+1;j<P.length;j++){const b=P[j], d=Math.hypot(ax-b.x*w,ay-b.y*h); if(d<110){x.strokeStyle=`rgba(138,135,126,${.18*(1-d/110)})`; x.lineWidth=1; x.beginPath(); x.moveTo(ax,ay); x.lineTo(b.x*w,b.y*h); x.stroke();}}
+      const dm=Math.hypot(ax-mx,ay-my);
+      if(dm<160){x.strokeStyle=`rgba(228,87,46,${.5*(1-dm/160)})`; x.beginPath(); x.moveTo(ax,ay); x.lineTo(mx,my); x.stroke();}
+      x.fillStyle=dm<160?C.accent:'rgba(138,135,126,.55)'; x.beginPath(); x.arc(ax,ay,a.r,0,7); x.fill();}
+    requestAnimationFrame(f);
+  })();
+})();
+
+/* 9 parallax */
+(function(){
+  if(reduce) return;
+  const panel=document.querySelector('.panel'), bg=document.getElementById('heroBg');
+  let ticking=false;
+  addEventListener('scroll',()=>{if(ticking)return; ticking=true; requestAnimationFrame(()=>{const y=scrollY;
+    if(y<1200){panel.style.transform=`translateY(${y*-.12}px)`; bg.style.transform=`translateY(${y*.25}px)`;} ticking=false;});},{passive:true});
+})();
+
+/* 12 nav indicator shape transition */
+(function(){
+  const ind=document.querySelector('.ind'), links=[...document.querySelectorAll('nav ul a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  let cur=-1;
+  function upd(){
+    let a=-1; secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)a=i;});
+    if(a===cur) return; cur=a;
+    links.forEach((l,i)=>l.classList.toggle('active',i===a));
+    if(a<0){ind.style.width='0'; return;}
+    const l=links[a]; ind.classList.add('moving'); ind.style.left=l.offsetLeft+'px'; ind.style.width=l.offsetWidth+'px';
+    setTimeout(()=>ind.classList.remove('moving'),450);
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+
+/* 8 shape morph tied to process steps */
+(function(){
+  const m=document.getElementById('morph'), lbl=document.getElementById('morphLbl'), steps=[...document.querySelectorAll('.step')];
+  const shapes=[
+    'polygon(50% 0%,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0% 50%,15% 15%)',
+    'polygon(50% 0%,50% 0%,100% 100%,100% 100%,50% 100%,0% 100%,0% 100%,50% 0%)',
+    'polygon(0% 0%,50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%)',
+    'polygon(50% 0%,61% 35%,100% 38%,68% 60%,79% 100%,50% 76%,21% 100%,32% 60%)',
+    'polygon(20% 0%,80% 0%,100% 50%,80% 100%,50% 100%,20% 100%,0% 50%,20% 0%)',
+    'polygon(50% 0%,100% 0%,100% 50%,100% 100%,50% 100%,0% 100%,0% 50%,0% 0%)'];
+  const cols=['#e4572e','#1f6f5c','#151514','#e4572e','#1f6f5c','#e4572e'];
+  const names=['frame','audit','baseline','model','ship','measure'];
+  let last=-1;
+  function upd(){let a=0; steps.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)a=i;});
+    if(a===last) return; last=a; m.style.clipPath=shapes[a]; m.style.background=cols[a]; m.style.transform=`rotate(${a*45}deg)`; lbl.textContent=String(a+1).padStart(2,'0')+' / '+names[a];
+    if(a===5) m.style.clipPath='polygon(50% 0%,85% 15%,100% 50%,85% 85%,50% 100%,15% 85%,0% 50%,15% 15%)';}
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+
+/* 2 pop-in stagger indexes + reveal for pop groups */
+document.querySelectorAll('.tags,.creds').forEach(g=>g.querySelectorAll('.pop').forEach((el,i)=>el.style.setProperty('--i',i%12)));
+document.querySelectorAll('.sec-head,.proj').forEach(el=>io.observe(el));
+
+/* 15 flip on tap (touch) */
+document.querySelectorAll('.kpi').forEach(k=>k.addEventListener('click',()=>{if(!fine) k.classList.toggle('flipped');}));
+
+/* 11 burst + copy email */
+function burst(x,y){
+  if(reduce) return; const cols=[C.accent,'#1f6f5c','#151514','#f2a37f'];
+  for(let i=0;i<18;i++){const s=document.createElement('i'); s.className='spark'; const a=Math.random()*Math.PI*2, d=50+Math.random()*80;
+    s.style.cssText=`left:${x-3}px;top:${y-3}px;background:${cols[i%4]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`;
+    document.body.appendChild(s); setTimeout(()=>s.remove(),800);}
+}
+const toast=document.createElement('div'); toast.className='toast'; document.body.appendChild(toast);
+document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.addEventListener('click',e=>{
+  burst(e.clientX,e.clientY);
+  try{navigator.clipboard.writeText('jsubash016@gmail.com').then(()=>{toast.textContent='✓ email copied'; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),1800);}).catch(()=>{});}catch(err){}
+}));
+
+/* 14 motion trail cursor */
+(function(){
+  if(reduce||!fine) return;
+  const dot=document.createElement('div'); dot.className='cursor'; document.body.appendChild(dot);
+  const T=Array.from({length:8},(_,i)=>{const t=document.createElement('div'); t.className='trail'; const s=8-i*.7; t.style.cssText=`width:${s}px;height:${s}px;margin:${-s/2}px 0 0 ${-s/2}px;opacity:${.35-i*.04}`; document.body.appendChild(t); return {el:t,x:0,y:0};});
+  let mx=-100,my=-100;
+  addEventListener('mousemove',e=>{mx=e.clientX; my=e.clientY; dot.style.transform=`translate(${mx}px,${my}px)`;});
+  document.querySelectorAll('a,button,.kpi,.tag').forEach(el=>{el.addEventListener('mouseenter',()=>dot.classList.add('big')); el.addEventListener('mouseleave',()=>dot.classList.remove('big'));});
+  (function f(){let px=mx,py=my; T.forEach(t=>{t.x+=(px-t.x)*.35; t.y+=(py-t.y)*.35; t.el.style.transform=`translate(${t.x}px,${t.y}px)`; px=t.x; py=t.y;}); requestAnimationFrame(f);})();
 })();
 </script>
 <script data-goatcounter="https://subashjayakumar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
