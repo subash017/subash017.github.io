@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · Chalk &amp; Chai uploader</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Privacy policy</h1>
+<p class="muted">Chalk &amp; Chai uploader · last updated 2 December 2026</p>
+
+<p>The <a href="index.html">Chalk &amp; Chai uploader</a> is a private tool that publishes videos to one YouTube channel,
+Chalk &amp; Chai, on behalf of that channel's owner. It has a single user: the channel owner.</p>
+
+<h2>What it accesses</h2>
+<p>With the owner's permission, given through Google's sign-in screen, the uploader uses the YouTube Data API with two
+permissions:</p>
+<ul>
+<li><code>youtube.upload</code>, to upload videos to the channel;</li>
+<li><code>youtube.force-ssl</code>, to set a video's thumbnail and add its captions.</li>
+</ul>
+<p>It only acts on videos it uploads itself. It does not read viewers' data, comments, subscribers, analytics or any
+other channel.</p>
+
+<h2>What it stores</h2>
+<p>The only thing stored is the sign-in token that lets the uploader act for the channel. It is kept as an encrypted
+secret in the owner's private GitHub repository and is used only by the owner's own publishing job. For each upload, the
+tool records the new video's ID and publish time in that repository.</p>
+
+<h2>Sharing</h2>
+<p>Nothing is sold or shared with anyone. No data from Google APIs is used for advertising, given to other services, or
+used to train AI models. Use of information received from Google APIs follows the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+including its Limited Use requirements.</p>
+
+<h2>YouTube</h2>
+<p>The uploader uses YouTube API Services. By using it you are also bound by the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google's handling of your data is covered by
+the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+<h2>Removing access and deleting data</h2>
+<p>You can withdraw the uploader's access at any time from your Google Account's
+<a href="https://myaccount.google.com/connections">third-party connections</a> page, or from
+<a href="https://security.google.com/settings/security/permissions">security settings</a>. Once access is removed the stored
+token stops working, and it is deleted from the repository within 7 days. To ask for deletion directly, write to the
+address below.</p>
+
+<h2>Contact</h2>
+<p>Subash Jayakumar · <a href="mailto:jsubash016@gmail.com">jsubash016@gmail.com</a></p>
+
+<footer><a href="index.html">Chalk &amp; Chai uploader</a> · <a href="/">subashjayakumar.dev</a></footer>
+</main>
+</body>
+</html>
